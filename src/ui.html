@@ -5,7 +5,7 @@
 <title>XFed | Pipeline Workspace</title>
 <style>
 :root{color-scheme:light;--bg:#f4f6f8;--surface:#fff;--soft:#f8fafc;--line:#d9e0e7;--text:#16202a;--muted:#647282;--blue:#2563a9;--blue-soft:#e6f0fb;--green:#20825f;--green-soft:#e4f5ee;--red:#bd3f3b;--amber:#a56b0b;--mono:Consolas,"Liberation Mono",monospace;font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:14px}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);letter-spacing:0;min-width:320px}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);border-radius:5px;background:white;padding:8px 12px;min-height:36px;font-size:12px;font-weight:600}button:hover:not(:disabled){border-color:#b7d1ed;background:var(--blue-soft)}button:disabled{opacity:.45;cursor:not-allowed}button.primary{background:var(--blue);border-color:var(--blue);color:white}button.primary:hover:not(:disabled){background:#1c508c}button:focus-visible,input:focus,select:focus,summary:focus-visible{outline:2px solid #74a5d7;outline-offset:2px}input,select{border:1px solid #cbd5df;border-radius:5px;background:white;padding:9px 11px;min-height:38px;width:100%;max-width:100%;font-size:12px}input[type=checkbox]{width:15px;min-height:15px;accent-color:var(--blue);margin:0}h1,h2,h3,p{margin:0}h1{font-size:25px;font-weight:650;line-height:1.3}h2{font-size:17px;font-weight:650}h3{font-size:13px;font-weight:650}p{font-size:12px;color:var(--muted);line-height:1.7}.hidden{display:none!important}.label,.eyebrow{font-size:10px;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:8px}.topbar{min-height:62px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 28px;gap:26px}.brand{display:flex;align-items:center;gap:9px;padding:0;border:0;background:transparent;font-size:18px;color:#163f67;white-space:nowrap}.mark{width:29px;height:29px;background:var(--blue);color:white;border-radius:5px;display:grid;place-items:center;font-size:18px}.top-nav{display:flex;gap:5px;align-self:stretch;align-items:center}.top-nav button{border-color:transparent;background:transparent;color:var(--muted);min-height:32px;padding:7px 12px}.top-nav button.active{color:#1c5289;background:var(--blue-soft);border-color:#c8dcf0}.top-actions{margin-left:auto;display:flex;align-items:center;gap:12px;min-width:0}.connection{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted)}.dot{width:6px;height:6px;border-radius:50%;background:var(--amber);flex-shrink:0}.dot.on{background:var(--green)}.model-chip{display:inline-flex;gap:7px;align-items:center;max-width:260px;background:var(--green-soft);border:1px solid #c0e1d2;color:#216b50;border-radius:5px;padding:5px 9px;font-size:10px;font-weight:600;overflow:hidden}.model-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.model-chip.pending{background:#fff2d7;color:var(--amber);border-color:#ead7b0}.app-main{width:min(1380px,calc(100% - 56px));margin:0 auto;padding:28px 0 40px}.pagehead{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:23px}.pagehead p{margin-top:7px}.badge{display:inline-flex;align-items:center;border:1px solid transparent;background:var(--blue-soft);color:#235d99;border-radius:4px;padding:4px 7px;font-size:10px;font-weight:600;line-height:1.4;max-width:100%;white-space:normal;overflow-wrap:anywhere}.badge.draft,.badge.warning{color:#94610a;background:#fff2d7}.badge.success{color:#216b50;background:var(--green-soft)}.badge.danger{color:#a93633;background:#fde8e7}.badge.neutral{color:var(--muted);background:#edf1f4}.overview-layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:28px}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 28px}.metric{border:1px solid var(--line);border-radius:6px;background:white;padding:17px 18px;display:flex;gap:13px;min-width:0;align-items:center;min-height:88px}.metric-icon{width:31px;height:31px;display:grid;place-items:center;border-radius:5px;background:var(--blue-soft);color:var(--blue);font-size:12px;font-weight:700;flex-shrink:0}.metric-icon.green{background:var(--green-soft);color:var(--green)}.metric-icon.amber{background:#fff2d7;color:var(--amber)}.metric strong{font-size:24px;line-height:1.1;font-weight:650;font-variant-numeric:tabular-nums}.metric span{display:block;margin-top:5px;font-size:11px;color:var(--muted)}.metric small{font-size:10px;color:var(--muted);display:block;margin-top:3px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}.section-head p{margin-top:5px}.surface{background:white;border:1px solid var(--line);border-radius:6px;overflow:hidden}.table-scroll{overflow:auto}.data-table{width:100%;border-collapse:collapse;text-align:left;font-size:12px}.data-table th{background:var(--soft);font-weight:600;color:var(--muted);font-size:10px;text-transform:uppercase;padding:13px 16px;border-bottom:1px solid var(--line);white-space:nowrap}.data-table td{padding:17px 16px;border-bottom:1px solid #e9edf1;vertical-align:middle}.data-table tr:last-child td{border-bottom:0}.data-table td strong{display:block;font-size:12px}.data-table td small{display:block;margin-top:5px;color:var(--muted);font-size:10px}.data-table .number{font-family:var(--mono);font-size:11px;white-space:nowrap}.mini-track{display:flex;gap:4px;margin-bottom:7px}.mini-track i{height:4px;width:22px;background:#e6ebf0;border-radius:1px}.mini-track i.done{background:var(--green)}.mini-track i.running{background:var(--blue)}.attention{background:white;border:1px solid var(--line);border-radius:6px;align-self:start;overflow:hidden}.attention .section-head{padding:17px;margin:0;border-bottom:1px solid var(--line)}.attention-list{padding:0 17px}.notice{padding:15px 0;border-bottom:1px solid #e9edf1}.notice:last-child{border:0}.notice h3{margin-bottom:7px}.notice p{font-size:11px;overflow-wrap:anywhere}.notice button{border:0;color:var(--blue);padding:7px 0;min-height:28px;background:transparent;font-size:11px;margin-top:4px}.quiet{padding:24px 17px;color:var(--muted);font-size:12px;line-height:1.8}.endpoint{border-top:1px solid var(--line);padding:15px 17px;background:var(--soft);font-size:10px;color:var(--muted);overflow-wrap:anywhere}.endpoint strong{display:block;color:#3b617c;margin-top:5px;font-family:var(--mono);font-weight:500}.latest{margin-top:28px}.latest-row{padding:12px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:12px}.latest-row span{display:block;color:var(--muted);font-size:10px;margin-top:5px}.latest-row button{border:0;color:var(--blue);padding:5px 0;background:transparent;min-height:28px}.latest-row time{color:var(--muted);font-size:10px}.error{background:#fde8e7;border-left:3px solid var(--red);padding:12px 15px;color:#963733;margin-bottom:20px;font-size:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.job{background:white;border:1px solid var(--line);border-radius:5px;padding:13px 16px;margin-bottom:22px}.jobrow{display:flex;justify-content:space-between;align-items:center;gap:15px;font-size:11px}.job-left{min-width:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.jobmessage{overflow-wrap:anywhere}.job-right{display:flex;align-items:center;gap:14px;flex-shrink:0}.job #cancel{border-color:#e3b1ae;color:#a23935;font-size:11px;min-height:28px;padding:4px 9px}.progress{height:4px;background:#e6ebf0;margin-top:12px;border-radius:2px;overflow:hidden}.progress>div{height:100%;width:0;background:var(--blue);transition:width .3s}.progress.indeterminate>div{width:25%;animation:slide 1.4s linear infinite}.progress.failed>div{background:var(--red)}@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(400%)}}.runlog{font-family:var(--mono);color:var(--muted);font-size:10px;margin-top:8px}.pipeline-contract{display:flex;align-items:center;gap:12px;margin-bottom:20px}.pipeline-contract label{font-size:11px;color:var(--muted);white-space:nowrap}.pipeline-contract select{width:240px}.pipeline-contract .badge{margin-left:auto}.stage-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--line);margin-bottom:25px;gap:10px}.stage{justify-content:flex-start;text-align:left;border:0;border-radius:0;background:transparent;padding:13px 8px 16px;border-bottom:2px solid transparent;gap:10px;min-width:0}.stage.active{color:var(--blue);border-bottom-color:var(--blue);background:#ecf3fb}.stage .step-id{width:31px;height:31px;flex-shrink:0;border:1px solid #cbd5df;border-radius:50%;display:grid;place-items:center;font-size:10px;background:white}.stage.done .step-id{border-color:#bbdccb;background:var(--green-soft);color:var(--green)}.stage.failed .step-id{border-color:#e8bebb;color:var(--red);background:#fde8e7}.stage .step-main{min-width:0;font-size:12px}.stage small{display:block;margin-top:5px;font-size:10px;color:var(--muted);font-weight:400}.stage .indicator{margin-left:auto;font-size:12px;color:var(--green)}.pipeline-settings{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:13px}.model-field{width:min(440px,48%)}.field label{display:block;margin-bottom:7px;font-size:11px;font-weight:600}.modelrow{display:flex;gap:6px}.modelrow select{flex:1;min-width:0}.refresh{flex-shrink:0;width:38px;padding:7px;min-height:38px}.actions{display:flex;gap:8px;flex-wrap:wrap}.advanced{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:22px}.advanced summary{padding:12px 0;font-size:11px;color:var(--muted);cursor:pointer;width:fit-content}.settings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;padding:5px 0 15px;max-width:760px}.check{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted);margin-bottom:15px}.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}.summary .metric{min-height:78px;padding:14px 17px}.summary .metric strong{font-size:23px}.summary .metric span{margin:0 0 7px;font-size:10px;font-weight:500}.summary .metric.pending strong{color:var(--amber)}.summary .metric.ready strong{color:var(--green)}.output{background:white;border:1px solid var(--line);border-radius:6px;overflow:hidden}.outputtop{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:0 17px;min-height:49px}.tabs{display:flex;gap:21px}.tab{border:0;border-radius:0;background:transparent;padding:15px 0;min-height:48px;color:var(--muted);font-size:11px;border-bottom:2px solid transparent}.tab.active{color:var(--blue);border-bottom-color:var(--blue)}.download{padding:5px 8px;min-height:28px;border:0;background:transparent;color:var(--blue);font-size:11px}.filterbar{display:flex;gap:10px;align-items:center;padding:12px 17px;border-bottom:1px solid var(--line)}.filterbar input{flex:1;min-width:0}.filterbar select{width:170px}.recordcount{font-size:10px;color:var(--muted);white-space:nowrap}.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.92fr);height:510px;grid-template-rows:minmax(0,1fr)}.list{overflow:auto;border-right:1px solid var(--line);min-height:0}.listhead,.record{display:grid;grid-template-columns:86px minmax(0,1fr) 45px;gap:12px}.listhead{padding:12px 17px;background:var(--soft);color:var(--muted);font-size:9px;text-transform:uppercase;font-weight:600;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:1}.record{width:100%;padding:14px 17px;text-align:left;align-items:start;border:0;border-bottom:1px solid #e9edf1;border-radius:0;min-height:79px;font-weight:400;background:white}.record.selected{background:#eef5fc;box-shadow:inset 3px 0 var(--blue)}.recordid{font-family:var(--mono);font-size:10px;color:#34618b;overflow-wrap:anywhere}.recordtext{font-size:12px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#405265}.recordmeta{font-size:9px;color:var(--muted);margin-top:6px}.page{font-size:10px;color:var(--muted)}.inspector{padding:22px;overflow:auto;min-height:0;min-width:0}.inspecthead{display:flex;justify-content:space-between;align-items:start;gap:10px;margin-bottom:16px}.inspecthead h2{font-size:15px;overflow-wrap:anywhere}.metadata{display:flex;align-items:center;flex-wrap:wrap;gap:12px;font-size:10px;color:var(--muted);padding:0 0 15px;margin-bottom:17px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.text{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.9}.reason{border-left:2px solid #a8c8e7;padding-left:13px;margin:20px 0;font-size:12px;line-height:1.8;color:#526a80}.context{border-top:1px solid var(--line);margin-top:20px;padding-top:12px}.context summary{font-size:11px;cursor:pointer;font-weight:600;padding:6px 0}.context .text{font-size:12px;color:var(--muted)}.empty{padding:70px 20px;text-align:center;color:var(--muted);font-size:12px;line-height:1.8}.empty strong{display:block;font-size:15px;color:#31465a;margin-bottom:7px}.pagination{padding:9px 17px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--muted)}.pagination button{min-height:29px;padding:5px 9px}.json{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;padding:22px;max-height:510px;min-height:360px;font-family:var(--mono);font-size:11px;line-height:1.8;color:#315b80;background:#fbfcfd}iframe{width:100%;height:580px;border:0;background:#e9edf0}.outputfoot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:11px 17px;border-top:1px solid var(--line);font-size:10px;color:var(--muted);background:var(--soft)}details.report{padding:14px 17px;border-top:1px solid var(--line);font-size:11px}details.report summary{cursor:pointer;font-weight:600}.report pre{font-family:var(--mono);font-size:10px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto}.filter-tools{display:flex;gap:10px;margin-bottom:14px}.filter-tools input{max-width:360px}.footer{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);margin-top:28px;padding-top:14px;color:var(--muted);font-size:10px}button.link{border:0;background:transparent;color:var(--blue);padding:4px 0;min-height:28px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);letter-spacing:0;min-width:320px}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);border-radius:5px;background:white;padding:8px 12px;min-height:36px;font-size:12px;font-weight:600}button:hover:not(:disabled){border-color:#b7d1ed;background:var(--blue-soft)}button:disabled{opacity:.45;cursor:not-allowed}button.primary{background:var(--blue);border-color:var(--blue);color:white}button.primary:hover:not(:disabled){background:#1c508c}button:focus-visible,input:focus,select:focus,summary:focus-visible{outline:2px solid #74a5d7;outline-offset:2px}input,select{border:1px solid #cbd5df;border-radius:5px;background:white;padding:9px 11px;min-height:38px;width:100%;max-width:100%;font-size:12px}input[type=checkbox]{width:15px;min-height:15px;accent-color:var(--blue);margin:0}h1,h2,h3,p{margin:0}h1{font-size:25px;font-weight:650;line-height:1.3}h2{font-size:17px;font-weight:650}h3{font-size:13px;font-weight:650}p{font-size:12px;color:var(--muted);line-height:1.7}.hidden{display:none!important}.label,.eyebrow{font-size:10px;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:8px}.topbar{min-height:62px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 28px;gap:26px}.brand{display:flex;align-items:center;gap:9px;padding:0;border:0;background:transparent;font-size:18px;color:#163f67;white-space:nowrap}.mark{width:29px;height:29px;background:var(--blue);color:white;border-radius:5px;display:grid;place-items:center;font-size:18px}.top-nav{display:flex;gap:5px;align-self:stretch;align-items:center}.top-nav button{border-color:transparent;background:transparent;color:var(--muted);min-height:32px;padding:7px 12px}.top-nav button.active{color:#1c5289;background:var(--blue-soft);border-color:#c8dcf0}.top-actions{margin-left:auto;display:flex;align-items:center;gap:12px;min-width:0}.connection{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted)}.dot{width:6px;height:6px;border-radius:50%;background:var(--amber);flex-shrink:0}.dot.on{background:var(--green)}.model-chip{display:inline-flex;gap:7px;align-items:center;max-width:260px;background:var(--green-soft);border:1px solid #c0e1d2;color:#216b50;border-radius:5px;padding:5px 9px;font-size:10px;font-weight:600;overflow:hidden}.model-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.model-chip.pending{background:#fff2d7;color:var(--amber);border-color:#ead7b0}.app-main{width:min(1380px,calc(100% - 56px));margin:0 auto;padding:28px 0 40px}.pagehead{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:23px}.pagehead p{margin-top:7px}.badge{display:inline-flex;align-items:center;border:1px solid transparent;background:var(--blue-soft);color:#235d99;border-radius:4px;padding:4px 7px;font-size:10px;font-weight:600;line-height:1.4;max-width:100%;white-space:normal;overflow-wrap:anywhere}.badge.draft,.badge.warning{color:#94610a;background:#fff2d7}.badge.success{color:#216b50;background:var(--green-soft)}.badge.danger{color:#a93633;background:#fde8e7}.badge.neutral{color:var(--muted);background:#edf1f4}.overview-layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:28px}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 28px}.metric{border:1px solid var(--line);border-radius:6px;background:white;padding:17px 18px;display:flex;gap:13px;min-width:0;align-items:center;min-height:88px}.metric-icon{width:31px;height:31px;display:grid;place-items:center;border-radius:5px;background:var(--blue-soft);color:var(--blue);font-size:12px;font-weight:700;flex-shrink:0}.metric-icon.green{background:var(--green-soft);color:var(--green)}.metric-icon.amber{background:#fff2d7;color:var(--amber)}.metric strong{font-size:24px;line-height:1.1;font-weight:650;font-variant-numeric:tabular-nums}.metric span{display:block;margin-top:5px;font-size:11px;color:var(--muted)}.metric small{font-size:10px;color:var(--muted);display:block;margin-top:3px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}.section-head p{margin-top:5px}.surface{background:white;border:1px solid var(--line);border-radius:6px;overflow:hidden}.table-scroll{overflow:auto}.data-table{width:100%;border-collapse:collapse;text-align:left;font-size:12px}.data-table th{background:var(--soft);font-weight:600;color:var(--muted);font-size:10px;text-transform:uppercase;padding:13px 16px;border-bottom:1px solid var(--line);white-space:nowrap}.data-table td{padding:17px 16px;border-bottom:1px solid #e9edf1;vertical-align:middle}.data-table tr:last-child td{border-bottom:0}.data-table td strong{display:block;font-size:12px}.data-table td small{display:block;margin-top:5px;color:var(--muted);font-size:10px}.data-table .number{font-family:var(--mono);font-size:11px;white-space:nowrap}.mini-track{display:flex;gap:4px;margin-bottom:7px}.mini-track i{height:4px;width:22px;background:#e6ebf0;border-radius:1px}.mini-track i.done{background:var(--green)}.mini-track i.running{background:var(--blue)}.attention{background:white;border:1px solid var(--line);border-radius:6px;align-self:start;overflow:hidden}.attention .section-head{padding:17px;margin:0;border-bottom:1px solid var(--line)}.attention-list{padding:0 17px}.notice{padding:15px 0;border-bottom:1px solid #e9edf1}.notice:last-child{border:0}.notice h3{margin-bottom:7px}.notice p{font-size:11px;overflow-wrap:anywhere}.notice button{border:0;color:var(--blue);padding:7px 0;min-height:28px;background:transparent;font-size:11px;margin-top:4px}.quiet{padding:24px 17px;color:var(--muted);font-size:12px;line-height:1.8}.endpoint{border-top:1px solid var(--line);padding:15px 17px;background:var(--soft);font-size:10px;color:var(--muted);overflow-wrap:anywhere}.endpoint strong{display:block;color:#3b617c;margin-top:5px;font-family:var(--mono);font-weight:500}.latest{margin-top:28px}.latest-row{padding:12px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:12px}.latest-row span{display:block;color:var(--muted);font-size:10px;margin-top:5px}.latest-row button{border:0;color:var(--blue);padding:5px 0;background:transparent;min-height:28px}.latest-row time{color:var(--muted);font-size:10px}.error{background:#fde8e7;border-left:3px solid var(--red);padding:12px 15px;color:#963733;margin-bottom:20px;font-size:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.job{background:white;border:1px solid var(--line);border-radius:5px;padding:13px 16px;margin-bottom:22px}.jobrow{display:flex;justify-content:space-between;align-items:center;gap:15px;font-size:11px}.job-left{min-width:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.jobmessage{overflow-wrap:anywhere}.job-right{display:flex;align-items:center;gap:14px;flex-shrink:0}.job #cancel{border-color:#e3b1ae;color:#a23935;font-size:11px;min-height:28px;padding:4px 9px}.progress{height:4px;background:#e6ebf0;margin-top:12px;border-radius:2px;overflow:hidden}.progress>div{height:100%;width:0;background:var(--blue);transition:width .3s}.progress.indeterminate>div{width:25%;animation:slide 1.4s linear infinite}.progress.failed>div{background:var(--red)}@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(400%)}}.runlog{font-family:var(--mono);color:var(--muted);font-size:10px;margin-top:8px}.pipeline-contract{display:flex;align-items:center;gap:12px;margin-bottom:20px}.pipeline-contract label{font-size:11px;color:var(--muted);white-space:nowrap}.pipeline-contract select{width:240px}.pipeline-contract .badge{margin-left:auto}.stage-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-bottom:1px solid var(--line);margin-bottom:25px;gap:10px}.stage{justify-content:flex-start;text-align:left;border:0;border-radius:0;background:transparent;padding:13px 8px 16px;border-bottom:2px solid transparent;gap:10px;min-width:0}.stage.active{color:var(--blue);border-bottom-color:var(--blue);background:#ecf3fb}.stage .step-id{width:31px;height:31px;flex-shrink:0;border:1px solid #cbd5df;border-radius:50%;display:grid;place-items:center;font-size:10px;background:white}.stage.done .step-id{border-color:#bbdccb;background:var(--green-soft);color:var(--green)}.stage.failed .step-id{border-color:#e8bebb;color:var(--red);background:#fde8e7}.stage .step-main{min-width:0;font-size:12px}.stage small{display:block;margin-top:5px;font-size:10px;color:var(--muted);font-weight:400}.stage .indicator{margin-left:auto;font-size:12px;color:var(--green)}.pipeline-settings{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:13px}.model-field{width:min(440px,48%)}.field label{display:block;margin-bottom:7px;font-size:11px;font-weight:600}.modelrow{display:flex;gap:6px}.modelrow select{flex:1;min-width:0}.refresh{flex-shrink:0;width:38px;padding:7px;min-height:38px}.actions{display:flex;gap:8px;flex-wrap:wrap}.advanced{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:22px}.advanced summary{padding:12px 0;font-size:11px;color:var(--muted);cursor:pointer;width:fit-content}.settings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;padding:5px 0 15px;max-width:760px}.check{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted);margin-bottom:15px}.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}.summary .metric{min-height:78px;padding:14px 17px}.summary .metric strong{font-size:23px}.summary .metric span{margin:0 0 7px;font-size:10px;font-weight:500}.summary .metric.pending strong{color:var(--amber)}.summary .metric.ready strong{color:var(--green)}.output{background:white;border:1px solid var(--line);border-radius:6px;overflow:hidden}.outputtop{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:0 17px;min-height:49px}.tabs{display:flex;gap:21px}.tab{border:0;border-radius:0;background:transparent;padding:15px 0;min-height:48px;color:var(--muted);font-size:11px;border-bottom:2px solid transparent}.tab.active{color:var(--blue);border-bottom-color:var(--blue)}.download{padding:5px 8px;min-height:28px;border:0;background:transparent;color:var(--blue);font-size:11px}.filterbar{display:flex;gap:10px;align-items:center;padding:12px 17px;border-bottom:1px solid var(--line)}.filterbar input{flex:1;min-width:0}.filterbar select{width:170px}.recordcount{font-size:10px;color:var(--muted);white-space:nowrap}.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.92fr);height:510px;grid-template-rows:minmax(0,1fr)}.list{overflow:auto;border-right:1px solid var(--line);min-height:0}.listhead,.record{display:grid;grid-template-columns:86px minmax(0,1fr) 45px;gap:12px}.listhead{padding:12px 17px;background:var(--soft);color:var(--muted);font-size:9px;text-transform:uppercase;font-weight:600;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:1}.record{width:100%;padding:14px 17px;text-align:left;align-items:start;border:0;border-bottom:1px solid #e9edf1;border-radius:0;min-height:79px;font-weight:400;background:white}.record.selected{background:#eef5fc;box-shadow:inset 3px 0 var(--blue)}.recordid{font-family:var(--mono);font-size:10px;color:#34618b;overflow-wrap:anywhere}.recordtext{font-size:12px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#405265}.recordmeta{font-size:9px;color:var(--muted);margin-top:6px}.page{font-size:10px;color:var(--muted)}.inspector{padding:22px;overflow:auto;min-height:0;min-width:0}.inspecthead{display:flex;justify-content:space-between;align-items:start;gap:10px;margin-bottom:16px}.inspecthead h2{font-size:15px;overflow-wrap:anywhere}.metadata{display:flex;align-items:center;flex-wrap:wrap;gap:12px;font-size:10px;color:var(--muted);padding:0 0 15px;margin-bottom:17px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.text{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.9}.reason{border-left:2px solid #a8c8e7;padding-left:13px;margin:20px 0;font-size:12px;line-height:1.8;color:#526a80}.context{border-top:1px solid var(--line);margin-top:20px;padding-top:12px}.context summary{font-size:11px;cursor:pointer;font-weight:600;padding:6px 0}.context .text{font-size:12px;color:var(--muted)}.empty{padding:70px 20px;text-align:center;color:var(--muted);font-size:12px;line-height:1.8}.empty strong{display:block;font-size:15px;color:#31465a;margin-bottom:7px}.pagination{padding:9px 17px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--muted)}.pagination button{min-height:29px;padding:5px 9px}.json{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;padding:22px;max-height:510px;min-height:360px;font-family:var(--mono);font-size:11px;line-height:1.8;color:#315b80;background:#fbfcfd}iframe{width:100%;height:580px;border:0;background:#e9edf0}.outputfoot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:11px 17px;border-top:1px solid var(--line);font-size:10px;color:var(--muted);background:var(--soft)}details.report{padding:14px 17px;border-top:1px solid var(--line);font-size:11px}details.report summary{cursor:pointer;font-weight:600}.report pre{font-family:var(--mono);font-size:10px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto}.filter-tools{display:flex;gap:10px;margin-bottom:14px}.filter-tools input{max-width:360px}.footer{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);margin-top:28px;padding-top:14px;color:var(--muted);font-size:10px}button.link{border:0;background:transparent;color:var(--blue);padding:4px 0;min-height:28px}
 .overview-layout>div,.screen{min-width:0}
 .stage .step-main{display:flex;align-items:center;flex-wrap:wrap;column-gap:6px}.stage .step-main small{flex-basis:100%}.stage-ai{display:inline-flex;align-items:center;white-space:nowrap;border:1px solid #c8dceb;border-radius:3px;background:#edf5fb;color:#27628e;padding:1px 4px;font-size:8px;font-weight:700;line-height:1.5}
 @media(max-width:1100px){.topbar{padding:0 20px;gap:15px}.connection{display:none}.app-main{width:calc(100% - 40px)}.overview-layout{grid-template-columns:minmax(0,1fr) 270px;gap:20px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.stage .indicator{display:none}.stage{gap:7px}.stage .step-main{font-size:11px}.model-chip{max-width:210px}.summary .metric{padding:14px 12px}.workspace{grid-template-columns:1fr 1fr}}
@@ -17,6 +17,12 @@
 @media(max-width:600px){#authoring-screen .pagehead{flex-direction:column;align-items:stretch}#authoring-screen .pagehead .field{min-width:0!important}.guided-results .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.guided-results .data-table{min-width:0}.guided-results .data-table th,.guided-results .data-table td{padding:10px 4px;font-size:9px}.guided-results .section-head{flex-wrap:wrap}.authoring-form,.guided-results{padding:18px}.document-preview{padding:22px}.authoring-rules input[type=number]{max-width:70px}}
 .policy-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line);border-radius:6px;margin-top:16px;background:white}.policy-pair>div{padding:18px;min-width:0}.policy-pair>div+div{border-left:1px solid var(--line)}.policy-pair h3{margin-bottom:12px}.policy-pair blockquote{margin:0 0 12px;font-size:12px;line-height:1.8;white-space:pre-wrap;color:#34485b}.source-link{font-size:11px;color:var(--blue);display:inline-block;margin:4px 10px 0 0}.readable-conditions{font-size:12px;line-height:1.8;padding-left:18px;margin:10px 0}.policy-summary{font-size:13px;font-weight:600;color:var(--text)}@media(max-width:640px){.policy-pair{grid-template-columns:minmax(0,1fr)}.policy-pair>div+div{border-left:0;border-top:1px solid var(--line)}}
 .dct-scorecards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}.dct-scorecards .metrics{grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0;gap:10px}.dct-scorecards .workspace-card{margin:0}.dct-scorecards p{font-size:12px;line-height:1.6}@media(max-width:900px){.dct-scorecards{grid-template-columns:minmax(0,1fr)}}
+.contract-group{margin-bottom:20px}.contract-group h2{margin-bottom:10px}
+.contract-group>summary{cursor:pointer;padding:14px 16px;font-weight:600}
+.contract-actions{display:flex;flex-wrap:wrap;gap:6px}
+.contract-star{font-size:17px;padding:6px 9px;line-height:1}
+.contract-star[aria-pressed=true]{color:#865700;background:#fff2d7;border-color:#ead7b0}
+.dct-scorecards>section:only-child{grid-column:1/-1}
 </style>
 </head>
 
@@ -51,10 +57,18 @@
 <div class="latest"><div class="section-head"><h2>Latest stage results</h2></div><div id="latest-results"></div></div>
     </div><aside class="attention"><div class="section-head"><h2>Status centre</h2><span id="notice-count" class="badge neutral">0</span></div><div id="notices" class="attention-list"></div><div class="endpoint">Ollama endpoint<strong id="endpoint">localhost:11434</strong></div></aside></div>
   </section>
-  <section id="contracts-screen" class="screen hidden"><div class="pagehead"><div><div class="eyebrow">Source documents</div><h1>Contracts</h1><p id="contracts-note">Source PDFs</p></div></div><div class="filter-tools"><input id="contract-search" type="search" placeholder="Search contracts" aria-label="Search contracts"></div><div id="contracts-table" class="surface table-scroll"></div></section>
+  <section id="contracts-screen" class="screen hidden"><div class="pagehead"><div><div class="eyebrow">Source documents</div><h1>Contracts</h1><p id="contracts-note">Source PDFs</p></div></div><div class="filter-tools"><input id="contract-search" type="search" placeholder="Search contracts" aria-label="Search contracts"></div>
+    <section id="favourite-contracts" class="contract-group hidden"><h2>Favourites</h2><div id="favourite-contracts-table" class="surface table-scroll"></div></section>
+    <section id="active-contracts" class="contract-group hidden"><h2>Active</h2><div id="active-contracts-table" class="surface table-scroll"></div></section>
+    <details id="archived-contracts" class="contract-group surface hidden"><summary id="archived-contracts-summary">Archived</summary><div id="archived-contracts-table" class="table-scroll"></div></details>
+    <p id="contracts-empty" class="quiet hidden">No matching contracts.</p>
+    <details class="surface workspace-card" id="case-library"><summary>Reusable clause library</summary><p>New requirements are generated. Familiar requirements are checked against approved examples. Established means a reviewer approved this exact interpretation for reuse; repeated use is counted. Review the clause, context and rules below before approving.</p>
+      <div class="section-head"><div id="case-summary"></div><button id="case-approve-all" type="button" disabled>Approve all</button></div>
+      <p id="case-approval-status" role="status"></p><div id="case-list"></div>
+    </details></section>
 
   <section id="authoring-screen" class="screen hidden">
-    <div class="pagehead"><div><div class="eyebrow">DCT / Data Contract Template</div><h1>Create a data collaboration agreement</h1></div><div class="field" style="min-width:220px"><label for="author-saved">Saved DCT contracts</label><select id="author-saved"><option value="">Create a new agreement</option></select></div></div>
+    <div class="pagehead"><div><div class="eyebrow">DCT / Data Contract Template</div><h1>Create a data collaboration agreement</h1></div><div class="field" style="min-width:220px"><label for="author-saved">Saved DCT contracts</label><select id="author-saved"><option value="">Create a new agreement</option><option value="default-example">Default DCT example agreement</option></select></div></div>
     <div class="authoring-layout">
       <form id="authoring-form" class="surface authoring-form">
         <div class="section-head"><h2>Parties and information</h2></div>
@@ -62,7 +76,7 @@
         <div class="settings"><div class="field"><label for="author-provider">Provider</label><input id="author-provider" name="provider" maxlength="120" required></div><div class="field"><label for="author-recipient">Recipient</label><input id="author-recipient" name="recipient" maxlength="120" required></div></div>
         <div class="field"><label for="author-data">Information or dataset</label><input id="author-data" name="data" maxlength="120" required></div>
         <div class="field"><label for="author-purpose">Permitted purpose</label><input id="author-purpose" name="purpose" maxlength="120" required></div>
-        <div class="section-head"><h2>Data-sharing terms</h2></div>
+        <label class="check"><input type="checkbox" name="extended_agreement">Extended agreement with operational schedules</label><div class="section-head"><h2>Data-sharing terms</h2></div>
         <div class="field"><label for="author-description">Dataset scope and contents</label><input id="author-description" name="data_description" maxlength="600"></div>
         <div class="authoring-rules">
           <div class="rule-row"><label class="check"><input type="checkbox" name="read">Permit reading for the stated purpose</label></div>
@@ -116,20 +130,20 @@
           <div class="field"><label for="author-documentation">Dataset documentation</label><input id="author-documentation" name="documentation" maxlength="120" required></div>
           <div class="field"><label for="author-delivery-days">Delivery deadline in days after signature</label><input id="author-delivery-days" name="delivery_days" type="number" min="1" max="365" required></div>
         </div></details>
-        <div class="authoring-actions"><button id="author-project" type="button">Research collaboration preset</button><button id="author-preview" type="button">Update preview</button><button id="author-create" type="submit" class="primary">Create contract PDF</button></div>
+        <div class="authoring-actions"><button id="author-project" type="button">Research collaboration preset</button><button id="author-extended" type="button">30-page evaluation preset</button><button id="author-preview" type="button">Update preview</button><button id="author-create" type="submit" class="primary">Create contract PDF</button><button id="author-open" type="button" class="hidden">Open pipeline</button></div>
         <p id="author-status" role="status"></p>
       </form>
       <div><section class="surface"><div class="section-head" style="padding:18px 24px;margin:0;border-bottom:1px solid var(--line)"><h2>Contract preview</h2><span id="author-rule-count" class="badge neutral"></span></div><article id="author-document" class="document-preview"></article></section>
       </div>
     </div>
-    <section id="author-created" class="surface guided-results hidden"><div class="section-head"><h2>Saved agreement</h2><span id="author-created-title" class="badge neutral"></span></div><p>The PDF enters stages 1.1 → 2. Your selected terms remain separate and are used only for evaluation.</p><div class="authoring-actions"><button id="author-open" class="primary">Open pipeline</button><button id="author-pdf">View PDF</button><button id="author-refresh">Refresh results</button></div><div id="author-evaluation"></div><div id="author-policy"></div></section>
+    <section id="author-policy" class="surface guided-results hidden"></section>
   </section>
   <section id="pipeline-screen" class="screen hidden">
     <div class="pipeline-contract"><label for="contract">Source contract</label><select id="contract" aria-label="Source contract"></select><span class="badge neutral">Contract processing</span></div>
-    <nav id="stage-nav" class="stage-nav" aria-label="Pipeline stages"></nav>
+    <nav id="stage-nav" class="stage-nav" aria-label="Contract workflow"></nav>
     <div class="pagehead"><div><div class="eyebrow" id="eyebrow">Contract preprocessing</div><h1 id="title">Extraction</h1><p id="subtitle" class="hidden">document_blocks.json</p></div><span id="stage-badge" class="badge">Not run</span></div>
     <section aria-label="Run settings"><div class="pipeline-settings"><div class="field model-field"><label id="model-setting-label" for="model">Model for selected stage</label><div class="modelrow"><select id="model"><option value="">Checking installed models...</option></select><button id="refresh" class="refresh" title="Refresh installed models" aria-label="Refresh installed models"></button></div></div><div class="actions"><button id="run-step" class="primary">Run step 1.1</button><button id="run-through">Run through policy creation</button><button id="unload" title="Unload selected models from memory; keep downloaded files" disabled>Unload selected models</button><button id="reset" title="Delete all generated JSON and cached responses for this contract" disabled>Reset contract</button></div></div>
-    <label class="check"><input type="checkbox" id="parallel" disabled>Parallelize the selected model</label>
+    <label class="check"><input type="checkbox" id="reuse-cases" checked>Reuse approved clauses and retrieve related examples</label><label class="check"><input type="checkbox" id="parallel" disabled>Parallelize the selected model</label>
     <div id="parallel-options" class="settings hidden"><div class="field"><label for="worker-count">Number of workers</label><input id="worker-count" type="number" value="2" min="2" max="32" step="1"></div><div class="field"><label for="placement">GPU placement</label><select id="placement"><option value="auto">Auto</option><option value="gpu">Different GPU per worker</option></select></div></div>
     <details class="advanced"><summary>Worker details</summary><p id="worker-note"></p></details>
     <details class="advanced"><summary>Generation settings</summary><div class="settings"><div class="field"><label for="num_ctx">Maximum context tokens</label><input id="num_ctx" type="number" value="32768" min="1024" max="262144" step="1024"></div><div class="field"><label for="num_predict">Policy output tokens (2)</label><input id="num_predict" type="number" value="12288" min="128" max="131072" step="128"></div><div class="field"><label for="relevance_batch_size">Clauses per classification request (1.3)</label><input id="relevance_batch_size" type="number" value="1" min="1" max="16" step="1"></div><div class="field"><label for="relevance_compact">Classification answers (1.3)</label><select id="relevance_compact"><option value="false">Labels and optional reasons</option><option value="true">Labels only</option></select></div><div class="field"><label for="relevance_num_ctx">Classification context tokens (0 = run setting)</label><input id="relevance_num_ctx" type="number" value="0" min="0" max="262144" step="1024"></div><div class="field"><label for="relevance_num_batch">Classification prompt batch tokens (0 = auto)</label><input id="relevance_num_batch" type="number" value="0" min="0" max="65536" step="128"></div><div class="field"><label for="relevance_num_predict">Classification output tokens (1.3)</label><input id="relevance_num_predict" type="number" value="4096" min="128" max="131072" step="128"></div><div class="field"><label for="relevance_think">Classification thinking (1.3)</label><select id="relevance_think"><option value="auto">Auto (off when supported)</option><option value="default">Use model/run default</option><option value="off">Off (if supported)</option><option value="on">On</option></select></div><div class="field"><label for="think">Policy thinking (2)</label><select id="think"><option value="auto">Auto (reasoning when supported)</option><option value="default">Model default</option><option value="off">Off</option><option value="on">On</option></select></div><div class="field"><label for="timeout">Timeout (seconds)</label><input id="timeout" type="number" value="900" min="10" max="3600" step="10"></div></div><label class="check"><input type="checkbox" id="reuse" checked>Reuse completed model requests</label><p><button id="benchmark">Compare 1.3 settings</button> Measures a 24-clause sample using the same model and preserves saved outputs.</p></details></section>
@@ -137,14 +151,23 @@
     <div class="summary"><div class="metric"><div><span id="total-label">Blocks</span><strong id="total">0</strong></div></div><div class="metric ready"><div><span>Relevant</span><strong id="relevant">0</strong></div></div><div class="metric"><div><span>Not relevant</span><strong id="not-relevant">0</strong></div></div><div class="metric pending"><div><span>Needs context</span><strong id="pending">0</strong></div></div></div>
     <section class="output" aria-label="Stage output"><div class="outputtop"><div class="tabs" role="tablist"><button class="tab active" data-view="records" role="tab" aria-selected="true">Records</button><button class="tab" data-view="json" role="tab" aria-selected="false">JSON</button><button class="tab" data-view="pdf" role="tab" aria-selected="false">Source PDF</button></div><div><button id="odrl-export" class="download hidden" disabled>Export ODRL</button><button id="download" class="download" disabled>Download JSON</button></div></div>
     <div id="records-view"><div class="filterbar"><input id="search" type="search" placeholder="Search output" aria-label="Search output"><select id="filter" aria-label="Classification filter"><option value="">All classifications</option><option>RELEVANT</option><option>NOT_RELEVANT</option><option>NEEDS_CONTEXT</option></select><span id="record-count" class="recordcount">0 records</span></div><div class="workspace"><div class="list"><div class="listhead"><span>Identifier</span><span>Source text</span><span>Page</span></div><div id="record-list"></div></div><article id="inspector" class="inspector"><div class="empty"><strong>No output yet</strong>Awaiting stage 1.1</div></article></div><div class="pagination"><span id="page-label">0 records</span><div><button id="previous" aria-label="Previous records" title="Previous records"></button> <button id="next" aria-label="Next records" title="Next records"></button></div></div></div>
-    <pre id="json-view" class="json hidden"></pre><div id="pdf-view" class="hidden"><iframe id="pdf" title="Source contract PDF"></iframe></div><details id="report" class="report hidden"><summary>Generation report</summary><pre id="report-text"></pre></details><div class="outputfoot"><span id="output-status">No completed output</span><span id="output-model"></span></div></section>
+    <pre id="json-view" class="json hidden"></pre><div id="pdf-view" class="hidden"><iframe id="pdf" title="Source contract PDF"></iframe></div><p id="case-run-summary" class="hidden"></p><details id="report" class="report hidden"><summary>Generation report</summary><pre id="report-text"></pre></details><div class="outputfoot"><span id="output-status">No completed output</span><span id="output-model"></span></div></section>
   </section>
   <section id="evaluation-screen" class="screen hidden">
     <div class="pagehead"><div><div class="eyebrow">Tasks 1.3 and 2</div><h1>Evaluation</h1></div><span class="badge neutral">Frozen references</span></div>
-    <section class="surface workspace-card"><div class="section-head"><div><h2>Run evaluation</h2><p id="evaluation-reference-note">Choose an agreement and model</p></div><div class="review-actions"><button id="evaluation-refresh">Refresh results</button><button id="evaluate" class="primary" disabled>Evaluate classification</button></div></div>
-      <div class="field"><label for="evaluation-contract">Evaluation set</label><select id="evaluation-contract"><option value="">Contract 05 · classification benchmark</option></select></div>
-      <div class="settings"><div class="field"><label for="evaluation-model">Model</label><select id="evaluation-model"><option value="">Choose an installed model</option></select></div><div class="field"><label for="evaluation-context">Context tokens</label><input id="evaluation-context" type="number" min="4096" max="262144" step="1024" value="32768"></div><div class="field"><label for="evaluation-workers">Concurrent requests</label><select id="evaluation-workers"><option>1</option><option>2</option><option selected>3</option></select></div></div>
-      <details class="advanced"><summary>About this evaluation</summary><p id="evaluation-scope">Contract 05 measures classification using frozen source context. DCT agreements run from PDF through stages 1.1–2; authoring labels and expected policies remain outside model input. References are provisional and these agreements are development material.</p></details>
+    <section class="surface workspace-card"><div class="section-head"><div><h2>Run evaluation</h2><p id="evaluation-reference-note">Choose an agreement and model</p></div><div class="review-actions"><button id="evaluation-refresh">Refresh results</button><button id="evaluate" class="primary" disabled>Evaluate 1.3 and 2</button></div></div>
+      <div class="field"><label for="evaluation-contract">Evaluation set</label><select id="evaluation-contract"><option value="">Choose a saved DCT agreement</option></select></div>
+      <div class="settings">
+        <div class="field"><label for="evaluation-model">Model</label><select id="evaluation-model"><option value="">Choose an installed model</option></select></div>
+        <div class="field"><label for="evaluation-context">Context tokens</label><input id="evaluation-context" type="number" min="4096" max="262144" step="1024" value="32768"></div>
+        <div class="field"><label for="evaluation-workers">Concurrent requests</label><select id="evaluation-workers"><option>1</option><option>2</option><option selected>3</option></select></div>
+        <div class="field"><label for="evaluation-batch-size">Classification clauses per request</label><input id="evaluation-batch-size" type="number" min="1" max="16" value="4" required></div>
+      </div>
+      <details class="advanced">
+        <summary>About this evaluation</summary>
+        <p id="evaluation-scope">When XFed creates a DCT agreement, it saves an answer key with the expected relevance labels and policy rules. For example, if you set a 30-day deletion deadline, XFed writes that deadline into the PDF, marks the clause as relevant, and saves the expected deletion rule with the same deadline.</p>
+        <p>XFed runs the PDF through stages 1.1–2 and keeps the answer key separate from the model’s input. It then compares the model’s relevance labels and extracted rules with the saved answers.</p>
+      </details>
     </section>
     <div id="dct-evaluation-results" class="hidden"></div>
     <div id="classification-evaluation-results">
@@ -167,7 +190,6 @@
 }</pre></div></div></section>
     <p class="demo-note">Visual mockup only. Buttons are placeholders; no model requests, decisions, downloads or policy changes are performed.</p>
   </section>
-  <footer class="footer"><span>XFed &middot; Contract-to-policy workspace</span><span>Policy extraction with source traceability</span></footer>
 </main>
 
 <script>
@@ -264,6 +286,18 @@ function nav(){
   button.append(label);if(s?.ready)button.append(element('span','\u2713','indicator'));
   button.onclick=()=>selectStage(id);target.append(button);
  });
+ const review=element('button',undefined,'stage');
+ const label=element('span','Policy review','step-main');
+ label.append(element('small','Reusable clause library'));
+ review.append(element('span','3','step-id'),label);
+ review.onclick=()=>{
+  showScreen('contracts');
+  const library=$('case-library');
+  if(library.open)refreshCases();
+  else library.open=true;
+  library.querySelector('summary').focus();
+ };
+ target.append(review);
 }
 function controls(){
  const locked=busy||resetting;
@@ -273,7 +307,7 @@ function controls(){
  $('run-step').textContent='Run step '+stage;
  $('run-step').disabled=!contract()||locked||loading||(index>0&&!state?.stages[stages[index-1][0]]?.ready&&!(stage==='3'&&['no_supported_rules','generation_rejected'].includes(state?.report?.status)))||(['1.3','2','3'].includes(stage)&&!ready);
  $('benchmark').disabled=locked||loading||!state?.stages['1.2']?.ready||!$('model').value;
- $('evaluate').disabled=locked||!$('evaluation-model').value;
+ $('evaluate').disabled=locked||!$('evaluation-model').value||!$('evaluation-contract').value;
  $('run-through').disabled=!contract()||locked||loading||!ready;
  $('unload').disabled=locked||!ready||!modelUnloadingAvailable;
  $('reset').disabled=!contract()||locked||loading;
@@ -286,7 +320,7 @@ function controls(){
  $('placement').disabled=locked||!parallel;
  $('parallel').title=gpuSelectionAvailable?'':'Restart the updated UI server to enable same-model workers.';
  document.querySelectorAll('.parallel-gpu').forEach(input=>input.disabled=locked||!parallel||!gpuSelectionAvailable);
- $('evaluate').disabled=locked||!$('evaluation-model').value;
+ $('evaluate').disabled=locked||!$('evaluation-model').value||!$('evaluation-contract').value;
  $('download').disabled=!output;$('odrl-export').classList.toggle('hidden',stage!=='2');$('odrl-export').disabled=!output;
  document.querySelector('[data-view="pdf"]').disabled=!contract();
  $('open-workspace').disabled=!contract();
@@ -339,12 +373,18 @@ function inspect(r){const panel=$('inspector');panel.replaceChildren();const hea
 function setView(next){view=next;document.querySelectorAll('.tab').forEach(b=>{b.classList.toggle('active',b.dataset.view===view);b.setAttribute('aria-selected',String(b.dataset.view===view));});['records','json','pdf'].forEach(v=>$(v+'-view').classList.toggle('hidden',v!==view));if(view==='pdf'&&!$('pdf').getAttribute('src'))$('pdf').src='/api/pdf?contract='+encodeURIComponent(contract());}
 
 let contractTitles={};
-function prettyContract(id){return contractTitles[id]?contractTitles[id]+' · '+id.slice(-6):id.replace('contract_','Contract ');}
+function contractDisplayTitle(title){
+ return title==='North Sea Federated Research Data Collaboration Agreement'?'Evaluation Contract':title;
+}
+function prettyContract(id){return contractTitles[id]?contractDisplayTitle(contractTitles[id])+' · '+id.slice(-6):id.replace('contract_','Contract ');}
 function stageName(id){return stages.find(s=>s[0]===id)?.[1]||id;}
 function pill(text,tone='neutral'){return element('span',text,'badge '+tone);}
 let benchmarkReport=null,benchmarkKey='',evaluationReport=null,evaluationKey='',evaluationTargetInitialized=false;
 function updateJob(job){
+ const wasBusy=busy;
  busy=['running','cancelling'].includes(job.status);
+ if(wasBusy&&!busy&&screen==='authoring'&&job.contract===authoredContract)refreshAuthored();
+ updateCaseControls();
  $('job-panel').classList.toggle('hidden',job.status==='idle');
  $('model-runs').replaceChildren(...(job.mode==='unload'?[]:job.workers||[]).map((w,index)=>{
   let activity='Idle';
@@ -366,7 +406,11 @@ function updateJob(job){
  $('progress').classList.toggle('indeterminate',busy&&!job.total);
  $('progress').classList.toggle('failed',job.status==='failed');
  if(job.mode==='benchmark'&&!busy){const key=job.contract+'/'+job.status+'/'+(job.log||[]).length;if(key!==benchmarkKey){benchmarkKey=key;refreshBenchmark();}}
- if(job.mode==='evaluation'||screen==='evaluation'){const key=$('evaluation-contract').value+'/'+job.status+'/'+job.stage+'/'+job.completed+'/'+(job.log||[]).length;if(key!==evaluationKey){evaluationKey=key;refreshEvaluation();}}
+ if(job.mode==='evaluation'||screen==='evaluation'){
+  const progress=job.mode==='evaluation'?job.completed:'';
+  const key=[$('evaluation-contract').value,job.status,job.stage,progress,(job.log||[]).length].join('/');
+  if(key!==evaluationKey){evaluationKey=key;refreshEvaluation();}
+ }
  controls();
 }
 async function refreshBenchmark(){
@@ -391,32 +435,66 @@ function downloadEvaluationValue(value,name){const url=URL.createObjectURL(new B
 function renderDctEvaluation(data){
  const target=$('dct-evaluation-results');target.replaceChildren();evaluationReport=data;
  const pct=v=>v==null?'—':(100*v).toFixed(1)+'%';
- function card(title,values){const panel=element('section',undefined,'surface workspace-card');panel.append(element('h2',title));const grid=element('div',undefined,'metrics');for(const [label,value] of values){const box=element('div',undefined,'metric'),body=element('div');body.append(element('strong',String(value)),element('span',label));box.append(body);grid.append(box);}panel.append(grid);scores.append(panel);return panel;}
+ function card(title,values,stage){
+  const panel=element('section',undefined,'surface workspace-card');
+  panel.append(element('h2',title));
+  const run=data.stages?.[stage]?.run;
+  if(run?.model){
+   const seconds=Math.round(run.duration_seconds);
+   const duration=seconds>=60?Math.floor(seconds/60)+'m '+seconds%60+'s':seconds+'s';
+   panel.append(element('p',run.model+' · '+duration));
+  }
+  const grid=element('div',undefined,'metrics');
+  for(const [label,value] of values){
+   const box=element('div',undefined,'metric'),body=element('div');
+   body.append(element('strong',String(value)),element('span',label));
+   box.append(body);grid.append(box);
+  }
+  panel.append(grid);scores.append(panel);return panel;
+ }
  function table(panel,headings,rows){const grid=element('table',undefined,'data-table'),head=element('tr');headings.forEach(h=>head.append(element('th',h)));grid.append(head);for(const values of rows){const tr=element('tr');values.forEach(v=>tr.append(element('td',String(v))));grid.append(tr);}const scroll=element('div',undefined,'table-scroll');scroll.append(grid);panel.append(scroll);}
  const tools=element('section',undefined,'surface workspace-card'),actions=element('div',undefined,'review-actions');
- for(const [label,action] of [['Contract and policies',()=>{showScreen('authoring');$('author-saved').value=data.contract;$('author-saved').dispatchEvent(new Event('change'));}],['Download reference',()=>downloadEvaluationValue(data.reference,data.contract+'_reference.json')],['Download results',()=>downloadEvaluationValue(data,data.contract+'_evaluation.json')]]){const button=element('button',label);button.onclick=action;actions.append(button);}tools.append(actions);target.append(tools);
+ for(const [label,action] of [['Download reference',()=>downloadEvaluationValue(data.reference,data.contract+'_reference.json')],['Download results',()=>downloadEvaluationValue(data,data.contract+'_evaluation.json')]]){const button=element('button',label);button.onclick=action;actions.append(button);}tools.append(actions);target.append(tools);
  if(data.job.contract===data.contract)tools.append(element('p',data.job.status+' · '+(data.job.stage?'Stage '+data.job.stage+' · ':'')+data.job.message));
  const scores=element('div',undefined,'dct-scorecards');target.append(scores);
  const cls=data.classification,m=cls?.metrics,policy=data.policy;
- const classification=card('1.3 · Relevance classification',[['Accuracy',pct(m?.accuracy)],['Macro precision',pct(m?.macro_precision)],['Macro recall',pct(m?.macro_recall)],['Macro F1',pct(m?.macro_f1)]]);
+ const classification=card('1.3 · Relevance classification',[['Accuracy',pct(m?.accuracy)],['Macro precision',pct(m?.macro_precision)],['Macro recall',pct(m?.macro_recall)],['Macro F1',pct(m?.macro_f1)]],'1.3');
  classification.append(element('p',cls?m.n+' frozen PDF chunks · '+m.errors+' missing or failed predictions':'No classification result saved. Run evaluation to classify this agreement.'));
- if(m){table(classification,['Class','Cases','Precision','Recall','F1'],Object.entries(m.per_class).map(([label,v])=>[label,v.support,pct(v.precision),pct(v.recall),pct(v.f1)]));classification.append(element('p','Definitions and ownership clauses can be relevant without creating policy rules. Classes with no reference examples have unmeasured recall.'));
-  const details=element('details',undefined,'advanced');details.append(element('summary','Classification evidence and confusion matrix'),element('pre',JSON.stringify({confusion_matrix:m.confusion_matrix,mismatches:cls.mismatches},null,2),'code-preview'));classification.append(details);}
- const extraction=card('2 · Policy extraction',[['Complete-rule precision',pct(policy?.precision)],['Complete-rule recall',pct(policy?.recall)],['Complete-rule F1',pct(policy?.f1)],['Matched rules',policy?policy.matched_rules+'/'+policy.expected_rules:'—']]);
- extraction.append(element('p',policy?policy.extracted_rules+' extracted rules · '+policy.routed_operative_clauses+'/'+policy.expected_operative_clauses+' operative clauses routed · '+policy.behavior_checks.filter(c=>c.passed).length+'/'+policy.behavior_checks.length+' behavior checks passed':'No policy result saved. The complete pipeline must finish before policy scoring.'));
- if(policy){const details=element('details',undefined,'advanced');details.append(element('summary','Clause comparisons and behavior checks'));table(details,['Clause','Expected','Extracted','Matched'],policy.clauses.map(r=>[r.clause_id||'Unnumbered',r.expected,r.extracted,r.matched_rules]));details.append(element('pre',JSON.stringify({diagnostics:policy.diagnostics,clauses:policy.clauses,behavior_checks:policy.behavior_checks},null,2),'code-preview'));extraction.append(details);}
- target.append(element('p','Agreement-specific development evaluation against authored references. Missing or extra policies reduce the score. Valid sources and passing checks do not establish legal correctness or unseen-contract accuracy.','demo-note'));
+ if(m)table(classification,['Class','Cases','Precision','Recall','F1'],Object.entries(m.per_class).map(([label,v])=>[label,v.support,pct(v.precision),pct(v.recall),pct(v.f1)]));
+ if(policy){
+  const extraction=card('2 · Policy extraction',[
+   ['Complete-rule precision',pct(policy.precision)],['Complete-rule recall',pct(policy.recall)],
+   ['Complete-rule F1',pct(policy.f1)],['Matched rules',policy.matched_rules+'/'+policy.expected_rules],
+  ],'2');
+  extraction.append(element('p',policy.extracted_rules+' extracted rules · '+policy.routed_operative_clauses+'/'+policy.expected_operative_clauses+' operative clauses routed · '+policy.behavior_checks.filter(c=>c.passed).length+'/'+policy.behavior_checks.length+' behavior checks passed'));
+  const headings=['Clause','Expected','Extracted','Matched'];
+  const rowValues=row=>[row.clause_id||'Unnumbered',row.expected,row.extracted,row.matched_rules];
+  const mismatches=policy.clauses.filter(row=>row.expected!==row.matched_rules||row.extracted!==row.matched_rules);
+  if(mismatches.length){
+   const differences=element('details',undefined,'advanced');
+   differences.append(element('summary',mismatches.length+' clauses with missing, extra or mismatched rules'));
+   table(differences,headings,mismatches.map(rowValues));
+   extraction.append(differences);
+  }
+  const details=element('details',undefined,'advanced');
+  details.append(element('summary','All clause comparisons and behavior checks'));
+  table(details,headings,policy.clauses.map(rowValues));
+  details.append(element('pre',JSON.stringify({diagnostics:policy.diagnostics,clauses:policy.clauses,behavior_checks:policy.behavior_checks},null,2),'code-preview'));
+  extraction.append(details);
+ }
 }
 async function refreshEvaluation(){
  if(screen==='evaluation')$('model-label').textContent='Evaluation: '+($('evaluation-model').value||'choose a model');
  try{
   const selected=$('evaluation-contract').value,data=await api('/api/evaluation'+(selected?'?contract='+encodeURIComponent(selected):''));
   if($('evaluation-contract').value!==selected)return;
-  const choices=Object.entries(data.dct_contracts||{}),select=$('evaluation-contract');select.replaceChildren(new Option('Contract 05 · classification benchmark',''),...choices.map(([id,title])=>new Option('DCT · '+title,id)));select.value=choices.some(([id])=>id===selected)?selected:'';
+  const choices=Object.entries(data.dct_contracts||{}),select=$('evaluation-contract');select.replaceChildren(...choices.map(([id,title])=>new Option('DCT · '+contractDisplayTitle(title),id)));select.value=choices.some(([id])=>id===selected)?selected:(choices[0]?.[0]||'');
+  if(!choices.length){$('evaluate').disabled=true;$('evaluation-reference-note').textContent='Create a DCT agreement to evaluate its classification and policies.';$('classification-evaluation-results').classList.add('hidden');$('dct-evaluation-results').classList.add('hidden');return;}
+  controls();
   if(!evaluationTargetInitialized){evaluationTargetInitialized=true;if(choices.length){select.value=choices[0][0];return refreshEvaluation();}}
   if(select.value!==selected)return refreshEvaluation();
   $('dct-evaluation-results').classList.toggle('hidden',!selected);$('classification-evaluation-results').classList.toggle('hidden',!!selected);$('evaluate').textContent=selected?'Evaluate 1.3 and 2':'Evaluate classification';
-  if(selected){$('evaluation-reference-note').textContent=data.title+' · '+data.reference.classification.length+' classification cases · '+data.reference.rules.length+' expected policy rules';renderDctEvaluation(data);return;}
+  if(selected){$('evaluation-reference-note').textContent=contractDisplayTitle(data.title)+' · '+data.reference.classification.length+' classification cases · '+data.reference.rules.length+' expected policy rules';renderDctEvaluation(data);return;}
   const ref=data.reference;
   $('evaluation-reference-note').textContent='Contract 05 · '+ref.counts.classification.total+' clauses · provisional reference labels';
   if(!data.report){evaluationReport=null;$('evaluation-download').disabled=true;$('evaluation-summary').textContent='No classification evaluation saved.';for(const id of ['eval-accuracy','eval-precision','eval-recall','eval-f1'])$(id).textContent='—';$('evaluation-table').replaceChildren();$('evaluation-details').textContent='';$('eval-errors').textContent='';return;}evaluationReport=data.report;
@@ -450,18 +528,61 @@ function showScreen(next,refresh=true){
  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('hidden',s.id!==next+'-screen'));
  document.querySelectorAll('[data-screen]').forEach(b=>{b.classList.toggle('active',b.dataset.screen===next);b.setAttribute('aria-current',b.dataset.screen===next?'page':'false');});
  if(location.hash!=='#'+next)history.replaceState(null,'','#'+next);
- if(refresh){if(next==='pipeline')refreshState();else if(next==='evaluation'){refreshEvaluation();refreshOverview();}else refreshOverview();}
+ if(refresh){
+  if(next==='pipeline')refreshState();
+  else{
+   if(next==='evaluation')refreshEvaluation();
+   if(next==='authoring')refreshAuthored();
+   refreshOverview();
+  }
+ }
 }
 function savedResults(){
  return (overview?.contracts||[]).flatMap(c=>stages.filter(([id])=>c.stages[id]?.run).map(([id,name])=>({
   contract:c.contract,stage:id,name,...c.stages[id].run,count:c.stages[id].count,ready:c.stages[id].ready
  }))).sort((a,b)=>String(b.time).localeCompare(String(a.time)));
 }
-function renderContractTable(target,filter=''){
+const contractPreferencesKey='xfed.contractPreferences';
+const defaultFavouriteContract='dct_f979b05bbedc';
+function loadContractPreferences(){
+ try{return new Map(Object.entries(JSON.parse(localStorage.getItem(contractPreferencesKey)||'{}')));}
+ catch{return new Map();}
+}
+let contractPreferences=loadContractPreferences();
+function isFavourite(id){return contractPreferences.get(id)?.favourite??(id===defaultFavouriteContract);}
+function isArchived(id){return contractPreferences.get(id)?.archived===true;}
+function setContractPreference(id,change,action){
+ contractPreferences.set(id,{...contractPreferences.get(id),...change});
+ try{localStorage.setItem(contractPreferencesKey,JSON.stringify(Object.fromEntries(contractPreferences)));}
+ catch{showError(new Error('Contract preferences could not be saved in this browser.'));}
+ renderContracts();
+ const button=$('contract-'+action+'-'+id);
+ if(change.archived&&!$('archived-contracts').open)$('archived-contracts-summary').focus();
+ else button?.focus();
+}
+function renderContracts(){
+ const query=$('contract-search').value.trim().toLowerCase();
+ const groups={favourite:[],active:[],archived:[]};
+ for(const c of overview?.contracts||[]){
+  if(!(c.contract+' '+prettyContract(c.contract)).toLowerCase().includes(query))continue;
+  if(isArchived(c.contract))groups.archived.push(c);
+  else if(isFavourite(c.contract))groups.favourite.push(c);
+  else groups.active.push(c);
+ }
+ for(const [group,contracts] of Object.entries(groups)){
+  const id=group+'-contracts';
+  $(id).classList.toggle('hidden',!contracts.length);
+  if(contracts.length)renderContractTable(id+'-table',contracts,true);
+  else $(id+'-table').replaceChildren();
+ }
+ if(!groups.archived.length)$('archived-contracts').open=false;
+ $('archived-contracts-summary').textContent='Archived ('+groups.archived.length+')';
+ $('contracts-empty').classList.toggle('hidden',Object.values(groups).some(contracts=>contracts.length));
+}
+function renderContractTable(target,contracts=overview?.contracts||[],manage=false){
  const table=element('table',undefined,'data-table');const head=element('thead'),headRow=element('tr');
  ['Contract','Pipeline','Chunks','Needs context','Policy',''].forEach(name=>headRow.append(element('th',name)));
  head.append(headRow);table.append(head);const body=element('tbody');
- const contracts=(overview?.contracts||[]).filter(c=>c.contract.toLowerCase().includes(filter.toLowerCase()));
  contracts.forEach(c=>{
   const row=element('tr'),identity=element('td');
   identity.append(element('strong',prettyContract(c.contract)),element('small',c.contract+' / PDF / '+(c.source_bytes/1048576).toFixed(1)+' MB'));
@@ -471,8 +592,27 @@ function renderContractTable(target,filter=''){
   const count=element('td',c.stages['1.2'].ready?String(c.stages['1.2'].count):'-','number');
   const pending=element('td');pending.append(c.labels.NEEDS_CONTEXT?pill(String(c.labels.NEEDS_CONTEXT),'warning'):element('span',c.stages['1.3'].ready?'0':'-','number'));
   const policy=element('td');policy.append(c.stages['3']?.ready?pill(c.stages['3'].run?.status==='reviewed_no_issues_found'?'Reviewed':'Review issues','warning'):c.stages['2'].ready?pill('Generated','neutral'):c.report?.status==='no_supported_rules'?pill('No supported rules','warning'):pill('Not generated'));
-  const action=element('td');const open=element('button','Open pipeline');
-  open.onclick=()=>openContract(c.contract,stages.find(([id])=>!c.stages[id].ready)?.[0]||'2');action.append(open);
+  const action=element('td'),open=element('button','Open pipeline');
+  open.onclick=()=>openContract(c.contract,stages.find(([id])=>!c.stages[id].ready)?.[0]||'2');
+  if(manage){
+   const id=c.contract,archived=isArchived(id),favourite=isFavourite(id);
+   const actions=element('div',undefined,'contract-actions');
+   if(!archived){
+    const star=element('button',favourite?'★':'☆','contract-star');
+    star.id='contract-favourite-'+id;
+    star.setAttribute('aria-label','Favourite '+prettyContract(id));
+    star.setAttribute('aria-pressed',String(favourite));
+    star.title=favourite?'Remove from favourites':'Add to favourites';
+    star.onclick=()=>setContractPreference(id,{favourite:!favourite},'favourite');
+    actions.append(star);
+   }
+   const archive=element('button',archived?'Restore':'Archive');
+   archive.id='contract-archive-'+id;
+   archive.setAttribute('aria-label',archive.textContent+' '+prettyContract(id));
+   archive.onclick=()=>setContractPreference(id,{archived:!archived},'archive');
+   actions.append(open,archive);
+   action.append(actions);
+  }else action.append(open);
   row.append(identity,progress,count,pending,policy,action);body.append(row);
  });
  if(!contracts.length){const cell=element('td','No matching contracts');cell.colSpan=6;const row=element('tr');row.append(cell);body.append(row);}
@@ -521,7 +661,7 @@ async function refreshOverview(){
   $('contract-overview-note').textContent=contracts.length+' source PDFs';
   $('contracts-note').textContent=contracts.length+' source PDFs';
   const key=JSON.stringify(contracts);
-  if(key!==overviewKey){overviewKey=key;renderContractTable('dashboard-contracts');renderContractTable('contracts-table',$('contract-search').value);renderLatestResults();}
+  if(key!==overviewKey){overviewKey=key;renderContractTable('dashboard-contracts');renderContracts();renderLatestResults();}
   renderNotices();
  }catch(error){showError(error);}
  finally{overviewLoading=false;}
@@ -551,6 +691,7 @@ async function refreshState(){
   const reportValue=activeStage==='3'?state.review:activeStage==='2'?state.report:null;
   $('report').classList.toggle('hidden',!reportValue);$('report').querySelector('summary').textContent=activeStage==='3'?'Review summary and evidence issues':'Generation report';
   $('report-text').textContent=reportValue?JSON.stringify(reportValue,null,2):'';
+  const reuse=reportValue?.case_reuse;$('case-run-summary').classList.toggle('hidden',!reuse);$('case-run-summary').textContent=reuse?(reuse.enabled?`${reuse.reused} clauses reused · ${reuse.retrieval_assisted} generated with retrieved examples · ${reuse.categories.new} new · ${reuse.categories.familiar} familiar · ${reuse.categories.established} established`:'Fresh evaluation: clause reuse and retrieval disabled.'):'';
   const key=JSON.stringify([activeContract,activeStage,s.ready,s.run]);
   if(key!==outputKey){
    const value=s.ready?await api('/api/output?contract='+encodeURIComponent(activeContract)+'&stage='+activeStage):null;
@@ -577,7 +718,7 @@ async function run(mode){
  if(mode==='through'){if(!confirm('Run through policy creation will delete generated stage outputs, run metadata, and cached model responses for this contract, then regenerate from 1.1. Continue?'))return;}
  else if(state?.stages[target]?.ready){if(!confirm('Replace this stage and its downstream outputs? Completed model requests can be reused.'))return;}
  try{
-  await api('/api/run',{contract:contract(),stage:target,mode,...modelSettings(),reuse:mode==='through'?false:$('reuse').checked});
+  await api('/api/run',{contract:contract(),stage:target,mode,...modelSettings(),reuse:mode==='through'?false:$('reuse').checked,reuse_cases:$('reuse-cases').checked});
   await refreshState();
  }catch(error){showError(error);}
 }
@@ -598,7 +739,24 @@ $('reset').onclick=async()=>{
 };
 $('benchmark').onclick=async()=>{clearError();benchmarkKey='';$('benchmark-results').classList.add('hidden');try{await api('/api/benchmark',{contract:contract(),model:$('model').value,limit:24,num_ctx:Number($('num_ctx').value),timeout:Number($('timeout').value),think:$('think').value==='auto'?'auto':$('think').value==='default'?null:$('think').value==='on'});await refreshState();}catch(error){showError(error);}};
 $('benchmark-download').onclick=()=>{if(!benchmarkReport)return;const url=URL.createObjectURL(new Blob([JSON.stringify(benchmarkReport,null,2)],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download=benchmarkReport.contract+'_benchmark.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
-$('evaluate').onclick=async()=>{clearError();try{const settings=modelSettings(),target=$('evaluation-contract').value;evaluationReport=null;for(const id of ['eval-accuracy','eval-precision','eval-recall','eval-f1'])$(id).textContent='—';$('evaluation-table').replaceChildren();$('evaluation-details').textContent='';$('eval-errors').textContent='';$('evaluation-download').disabled=true;$('evaluation-summary').textContent='Starting evaluation…';await api('/api/evaluation',{...settings,model:$('evaluation-model').value,num_ctx:Number($('evaluation-context').value),parallel:true,worker_count:Number($('evaluation-workers').value),worker_gpus:undefined,task:target?'dct':'classification',...(target?{contract:target}:{})});await refreshOverview();await refreshEvaluation();}catch(error){showError(error);}};
+$('evaluate').onclick=async()=>{
+ clearError();
+ if(!$('evaluation-context').reportValidity()||!$('evaluation-batch-size').reportValidity())return;
+ $('evaluate').disabled=true;
+ try{
+  const target=$('evaluation-contract').value;
+  if(!target)throw new Error('Create and select a DCT agreement first.');
+  const workerCount=Number($('evaluation-workers').value);
+  await api('/api/evaluation',{
+   ...modelSettings(),model:$('evaluation-model').value,task:'dct',contract:target,
+   num_ctx:Number($('evaluation-context').value),relevance_batch_size:Number($('evaluation-batch-size').value),
+   parallel:workerCount>1,worker_count:workerCount,worker_gpus:undefined
+  });
+  await refreshOverview();
+  await refreshEvaluation();
+ }catch(error){showError(error);}
+ finally{controls();}
+};
 $('evaluation-contract').onchange=()=>{clearError();evaluationKey='';refreshEvaluation();};
 $('evaluation-refresh').onclick=refreshEvaluation;
 $('evaluation-model').onchange=()=>{if(screen==='evaluation')$('model-label').textContent='Evaluation: '+$('evaluation-model').value;controls();};
@@ -614,14 +772,49 @@ $('unload').onclick=async()=>{
 $('run-step').onclick=()=>run('step');$('run-through').onclick=()=>run('through');$('cancel').onclick=async()=>{try{await api('/api/cancel',{});if(screen==='pipeline')await refreshState();else await refreshOverview();}catch(error){showError(error);}};$('refresh').onclick=refreshModels;$('model').onchange=renderWorkers;$('parallel').onchange=renderWorkers;$('worker-count').onchange=renderWorkers;$('placement').onchange=renderWorkers;$('search').oninput=()=>{page=0;renderRecords();};$('filter').onchange=()=>{page=0;renderRecords();};$('previous').onclick=()=>{page--;renderRecords();};$('next').onclick=()=>{page++;renderRecords();};document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setView(b.dataset.view));$('contract').onchange=()=>{clearError();$('pdf').removeAttribute('src');outputKey='';selectStage(stage);if(view==='pdf')setView('pdf');};$('odrl-export').onclick=async()=>{try{const value=await api('/api/output?contract='+encodeURIComponent(contract())+'&stage=2&format=odrl');const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download=contract()+'_policy_odrl.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch(error){showError(error);}};$('download').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(output,null,2)],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download=contract()+'_'+stages.find(s=>s[0]===stage)[2];link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 
 
-let authoredContract=null,authorDefaults={},researchPreset={};
-function authorControls(){const f=$('authoring-form').elements;f.consent_exception.disabled=!f.sharing_limit.checked;f.legal_disclosure.disabled=!f.sharing_limit.checked;f.legal_retention.disabled=!f.deletion.checked;f.storage_countries.disabled=!f.storage_limit.checked;f.platform.disabled=!f.platform_access.checked;f.records.disabled=!f.records_access.checked;f.background.disabled=f.work_plan.disabled=!f.background_access.checked;f.project_start.disabled=f.project_end.disabled=!(f.background_access.checked||f.publication.checked);f.results.disabled=!(f.publication.checked||f.attribution.checked);f.publication_notice_days.disabled=f.publication_delay_days.disabled=!f.publication.checked;f.authorized_users.disabled=!f.authorized_access.checked;f.documentation.disabled=!(f.provider_delivery.checked||f.error_reporting.checked);f.delivery_days.disabled=!f.provider_delivery.checked;f.certificate.disabled=f.certificate_days.disabled=!f.deletion_certificate.checked;f.error_hours.disabled=!f.error_reporting.checked;}
+let authoredContract=null,authorDefaults={},researchPreset={},extendedPreset={},authorViewVersion=0;
+function authorControls(){const f=$('authoring-form').elements;f.consent_exception.disabled=!f.sharing_limit.checked;f.legal_disclosure.disabled=!f.sharing_limit.checked;f.legal_retention.disabled=!f.deletion.checked;f.delete_days.disabled=!f.deletion.checked;f.notify_hours.disabled=!f.notification.checked;f.storage_countries.disabled=!f.storage_limit.checked;f.storage_countries.required=f.storage_limit.checked;f.platform.disabled=!f.platform_access.checked;f.records.disabled=!f.records_access.checked;f.background.disabled=f.work_plan.disabled=!f.background_access.checked;f.project_start.disabled=f.project_end.disabled=!(f.background_access.checked||f.publication.checked);f.results.disabled=!(f.publication.checked||f.attribution.checked);f.publication_notice_days.disabled=f.publication_delay_days.disabled=!f.publication.checked;f.authorized_users.disabled=!f.authorized_access.checked;f.documentation.disabled=!(f.provider_delivery.checked||f.error_reporting.checked);f.delivery_days.disabled=!f.provider_delivery.checked;f.certificate.disabled=f.certificate_days.disabled=!f.deletion_certificate.checked;f.error_hours.disabled=!f.error_reporting.checked;}
 function setAuthorTerms(terms){const form=$('authoring-form');for(const [name,value] of Object.entries({...authorDefaults,...terms})){if(typeof value==='boolean')form.elements[name].checked=value;else form.elements[name].value=Array.isArray(value)?value.join(', '):value;}authorControls();}
-function authorTerms(){const fields=$('authoring-form').elements,result={};for(const [name,defaultValue] of Object.entries(authorDefaults)){const field=fields[name];result[name]=typeof defaultValue==='boolean'?field.checked:Array.isArray(defaultValue)?field.value.split(',').map(v=>v.trim()).filter(Boolean):typeof defaultValue==='number'?Number(field.value):field.value;}result.legal_disclosure&&=result.sharing_limit;result.legal_retention&&=result.deletion;return result;}
+function authorTerms(){
+ const fields=$('authoring-form').elements,result={};
+ for(const [name,defaultValue] of Object.entries(authorDefaults)){
+  const field=fields[name];
+  // The API still expects values for inactive fields, even though their clauses are omitted.
+  if(typeof defaultValue==='boolean')result[name]=field.checked;
+  else if(field.disabled&&!field.value)result[name]=defaultValue;
+  else if(Array.isArray(defaultValue))result[name]=field.value.split(',').map(v=>v.trim()).filter(Boolean);
+  else if(typeof defaultValue==='number')result[name]=Number(field.value);
+  else result[name]=field.value;
+ }
+ result.legal_disclosure&&=result.sharing_limit;result.legal_retention&&=result.deletion;
+ return result;
+}
+function resetAuthorDraft(){
+ authorViewVersion++;
+ authoredContract=null;
+ $('authoring-form').reset();
+ authorControls();
+ $('author-open').classList.add('hidden');
+ renderAuthoredPolicy([]);
+ $('author-status').textContent='';
+ $('author-rule-count').textContent='';
+ $('author-document').replaceChildren(element('p','Enter the agreement details and select policy terms to preview the contract.'));
+}
 function renderAuthoringPreview(value){const target=$('author-document');target.replaceChildren(element('h2',value.title));for(const clause of value.clauses)target.append(element(clause.clause_id.includes('.')?'p':'h3',clause.clause_id+' '+clause.text));$('author-rule-count').textContent=value.expected_rules+' policy terms';}
-async function previewAuthoring(){clearError();try{const value=await api('/api/authoring/preview',authorTerms());renderAuthoringPreview(value);return value;}catch(error){showError(error);throw error;}}
+async function previewAuthoring(terms=authorTerms()){
+ clearError();
+ const version=authorViewVersion;
+ try{
+  const value=await api('/api/authoring/preview',terms);
+  if(version===authorViewVersion)renderAuthoringPreview(value);
+  return value;
+ }catch(error){if(version===authorViewVersion)showError(error);throw error;}
+}
 function renderAuthoredPolicy(rows){
- const target=$('author-policy');target.replaceChildren();if(!rows.length)return;
+ const target=$('author-policy');
+ target.replaceChildren();
+ target.classList.toggle('hidden',!rows.length);
+ if(!rows.length)return;
  target.append(element('h2','Source clauses and extracted policies'));
  function quote(target,source){target.append(element('blockquote',source.text));for(const page of source.pages||[]){const link=element('a','Open PDF page '+page,'source-link');link.href='/api/pdf?contract='+encodeURIComponent(authoredContract)+'#page='+page;link.target='_blank';link.rel='noopener';target.append(link);}}
  function card(row){
@@ -636,22 +829,126 @@ function renderAuthoredPolicy(rows){
  }
  for(const row of rows)target.append(card(row));
 }
-async function refreshAuthored(){if(!authoredContract)return;try{const value=await api('/api/authoring?contract='+encodeURIComponent(authoredContract)),target=$('author-evaluation'),r=value.evaluation;target.replaceChildren();renderAuthoredPolicy(value.policy_preview||[]);if(!r){target.append(element('p','Run the complete pipeline to compare the extracted policy with your selected terms.'));return;}const metrics=element('div',undefined,'metrics');for(const [label,text] of [['Complete-rule F1',(r.f1*100).toFixed(1)+'%'],['Matched rules',r.matched_rules+'/'+r.expected_rules],['Routed clauses',r.routed_operative_clauses+'/'+r.expected_operative_clauses],['Behavior checks',r.behavior_checks.filter(x=>x.passed).length+'/'+r.behavior_checks.length]]){const box=element('div',undefined,'metric'),body=element('div');body.append(element('strong',text),element('span',label));box.append(body);metrics.append(box);}target.append(metrics,element('p','DCT reference agreement for this generated contract. This is not an accuracy estimate for arbitrary contracts.'));const table=element('table',undefined,'data-table'),head=element('tr');for(const text of ['Clause','Expected','Extracted','Matched'])head.append(element('th',text));table.append(head);for(const row of r.clauses){const tr=element('tr');for(const text of [row.clause_id||'Unnumbered',row.expected,row.extracted,row.matched_rules])tr.append(element('td',String(text)));table.append(tr);}target.append(table);const details=element('details',undefined,'advanced');details.append(element('summary','Comparison details'),element('pre',JSON.stringify(r,null,2),'code-preview'));target.append(details);}catch(error){showError(error);}}
-async function initializeAuthoring(){try{for(const [id,title] of Object.entries(contractTitles))$('author-saved').append(new Option(prettyContract(id),id));const {defaults,research_preset}=await api('/api/authoring');authorDefaults=defaults;researchPreset=research_preset;setAuthorTerms(defaults);await previewAuthoring();}catch(error){showError(error);}}
-$('author-preview').onclick=()=>previewAuthoring().catch(()=>{});
-$('author-project').onclick=()=>{setAuthorTerms(researchPreset);authoredContract=null;$('author-saved').value='';$('author-created').classList.add('hidden');$('author-status').textContent='Complex research agreement. Create a new PDF to freeze its classification and policy references.';previewAuthoring().catch(()=>{});};
+async function refreshAuthored(){
+ const id=authoredContract;
+ if(!id)return;
+ const version=authorViewVersion;
+ try{
+  const value=await api('/api/authoring?contract='+encodeURIComponent(id));
+  if(version===authorViewVersion&&id===authoredContract)renderAuthoredPolicy(value.policy_preview||[]);
+ }catch(error){if(version===authorViewVersion&&id===authoredContract)showError(error);}
+}
+async function initializeAuthoring(){try{for(const id of Object.keys(contractTitles))$('author-saved').append(new Option(prettyContract(id),id));const {defaults,research_preset,extended_preset}=await api('/api/authoring');authorDefaults=defaults;researchPreset=research_preset;extendedPreset=extended_preset;$('author-saved').value='';resetAuthorDraft();}catch(error){showError(error);}}
+function loadAuthorPreset(terms){
+ resetAuthorDraft();
+ $('author-saved').selectedIndex=-1;
+ setAuthorTerms(terms);
+ previewAuthoring().catch(()=>{});
+}
+$('author-preview').onclick=()=>{if($('authoring-form').reportValidity())previewAuthoring().catch(()=>{});};
+$('author-project').onclick=()=>loadAuthorPreset(researchPreset);
+$('author-extended').onclick=()=>loadAuthorPreset(extendedPreset);
 $('authoring-form').oninput=()=>{authorControls();if(authoredContract)$('author-status').textContent='Unsaved changes. Create a new PDF to evaluate this revision.';};
-$('authoring-form').onsubmit=async event=>{event.preventDefault();if(!$('authoring-form').reportValidity())return;clearError();$('author-create').disabled=true;try{await previewAuthoring();const result=await api('/api/authoring/create',authorTerms());authoredContract=result.contract;contractTitles[result.contract]=result.title;$('author-saved').append(new Option(prettyContract(result.contract),result.contract));$('author-saved').value=result.contract;$('contract').append(new Option(prettyContract(result.contract),result.contract));$('author-created-title').textContent=result.title;$('author-created').classList.remove('hidden');$('author-status').textContent='Saved a new contract revision. Open the pipeline to extract its policies.';await refreshAuthored();await refreshOverview();}catch(error){showError(error);}finally{$('author-create').disabled=false;}};
+$('authoring-form').onsubmit=async event=>{
+ event.preventDefault();
+ if(!$('authoring-form').reportValidity())return;
+ $('author-create').disabled=true;
+ const version=authorViewVersion;
+ try{
+  const terms=authorTerms();
+  await previewAuthoring(terms);
+  if(version!==authorViewVersion)return;
+  const result=await api('/api/authoring/create',terms);
+  contractTitles[result.contract]=result.title;
+  $('author-saved').append(new Option(prettyContract(result.contract),result.contract));
+  $('contract').append(new Option(prettyContract(result.contract),result.contract));
+  if(version===authorViewVersion){
+   authoredContract=result.contract;
+   $('author-saved').value=result.contract;
+   $('author-open').classList.remove('hidden');
+   $('author-status').textContent='Contract PDF saved.';
+   renderAuthoredPolicy([]);
+  }
+  await refreshOverview();
+ }catch(error){if(version===authorViewVersion)showError(error);}finally{$('author-create').disabled=false;}
+};
 $('author-open').onclick=()=>authoredContract&&openContract(authoredContract,'1.1');
-$('author-pdf').onclick=()=>authoredContract&&window.open('/api/pdf?contract='+encodeURIComponent(authoredContract),'_blank','noopener');
-$('author-refresh').onclick=refreshAuthored;
-$('author-saved').onchange=async()=>{clearError();const id=$('author-saved').value;if(!id){authoredContract=null;$('author-created').classList.add('hidden');return;}try{const value=await api('/api/authoring?contract='+encodeURIComponent(id));authoredContract=id;setAuthorTerms(value.terms);$('author-created-title').textContent=value.title;$('author-created').classList.remove('hidden');$('author-status').textContent='Viewing saved terms. Changes create a new contract revision.';renderAuthoringPreview(value);await refreshAuthored();}catch(error){showError(error);}};
+$('author-saved').onchange=async()=>{
+ clearError();
+ const id=$('author-saved').value;
+ resetAuthorDraft();
+ if(!id)return;
+ if(id==='default-example'){
+  setAuthorTerms(authorDefaults);
+  await previewAuthoring().catch(()=>{});
+  return;
+ }
+ const version=authorViewVersion;
+ try{
+  const value=await api('/api/authoring?contract='+encodeURIComponent(id));
+  if(version!==authorViewVersion)return;
+  authoredContract=id;
+  setAuthorTerms(value.terms);
+  renderAuthoringPreview(value);
+  renderAuthoredPolicy(value.policy_preview||[]);
+ }catch(error){if(version===authorViewVersion)showError(error);}
+};
 
 document.querySelectorAll('[data-screen]').forEach(b=>b.onclick=()=>showScreen(b.dataset.screen));
 $('brand').onclick=()=>showScreen('dashboard');
 $('open-workspace').onclick=()=>showScreen('pipeline');
+let unapprovedCases=0,reviewingCases=false;
+function updateCaseControls(){
+ const disabled=busy||reviewingCases;
+ $('case-approve-all').disabled=disabled||!unapprovedCases;
+ $('case-list').querySelectorAll('[data-case-review]').forEach(button=>{button.disabled=disabled;});
+}
+async function submitCaseReview(caseId,approved){
+ if(busy||reviewingCases)return;
+ reviewingCases=true;
+ $('case-approval-status').textContent='';
+ updateCaseControls();
+ try{
+  if(caseId){
+   await api('/api/cases/review',{case_id:caseId,approved});
+  }else{
+   const result=await api('/api/cases/approve-all',{});
+   const needsReview=result.needs_individual_review;
+   $('case-approval-status').textContent=result.newly_approved+' approved for reuse.'+
+    (needsReview?' Competing interpretations to review individually: '+needsReview+'.':'');
+  }
+  await refreshCases();
+ }catch(error){showError(error);}
+ finally{reviewingCases=false;updateCaseControls();}
+}
+async function refreshCases(){
+ try{const data=await api('/api/cases'),list=$('case-list');list.replaceChildren();$('case-summary').textContent=data.cases.length+' saved interpretations · '+data.cases.filter(c=>c.approved).length+' approved for exact reuse';
+ unapprovedCases=data.cases.filter(c=>!c.approved).length;
+ for(const c of [...data.cases].reverse()){
+  const details=element('details',undefined,'advanced');details.append(element('summary',(c.item.clause_id||c.item.chunk_id)+' · '+c.contract+' · '+(c.approved?'Established / approved':'Familiar / needs review')+' · reused '+c.reuse_count+' times'));
+  details.append(element('p',c.item.text),element('pre',JSON.stringify({context:c.item.context,rules:c.rules},null,2),'code-preview'));
+  const actions=element('div',undefined,'authoring-actions'),pdf=element('button','Open source PDF'),approve=element('button',c.approved?'Revoke reuse approval':'Approve this interpretation for exact reuse');
+  pdf.onclick=()=>window.open('/api/pdf?contract='+encodeURIComponent(c.contract),'_blank');
+  approve.dataset.caseReview='';
+  approve.onclick=()=>submitCaseReview(c.id,!c.approved);
+  actions.append(pdf,approve);details.append(actions);list.append(details);
+ }
+ if(!data.cases.length)list.append(element('p','Run policy generation to collect candidate interpretations. Approval is a human decision; model approval alone never enables exact reuse.'));
+ updateCaseControls();
+ }catch(error){showError(error);}
+}
+$('case-approve-all').onclick=()=>submitCaseReview();
+$('case-library').ontoggle=()=>{if($('case-library').open)refreshCases();};
 $('all-contracts').onclick=()=>showScreen('contracts');
-$('contract-search').oninput=()=>renderContractTable('contracts-table',$('contract-search').value);
+$('contract-search').oninput=()=>{
+ renderContracts();
+ if($('contract-search').value.trim()&&!$('archived-contracts').classList.contains('hidden'))$('archived-contracts').open=true;
+};
+window.addEventListener('storage',event=>{
+ if(event.key!==contractPreferencesKey&&event.key!==null)return;
+ contractPreferences=loadContractPreferences();
+ if(overview)renderContracts();
+});
 (async()=>{
  try{
   const config=await api('/api/config');

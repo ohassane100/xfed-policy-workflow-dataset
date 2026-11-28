@@ -1,8 +1,8 @@
 # Readable policies and standards export
 
-`05_policy_schema.json` defines the saved **v2** policy. It is an XFed application
+[`05_policy_schema.json`](../schemas/05_policy_schema.json) defines the saved **v2** policy. It is an XFed application
 format, not a claim of complete ODRL conformance or an executable legal opinion.
-`05_odrl_schema.json` retains the previous compatibility format. Conversion is
+[`05_odrl_schema.json`](../schemas/05_odrl_schema.json) retains the previous compatibility format. Conversion is
 deterministic in `xfed.policy`; extraction still uses a small source-backed plan
 and the existing compiler/checks internally.
 
