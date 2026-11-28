@@ -1,30 +1,11 @@
 # XFed
 
-Run the private pipeline dashboard on Gorina5 from the repository root:
+Follow the [Gorina5 setup guide](docs/runpipeline.md) to run XFed on the server
+and open it in your local browser.
 
-```bash
-git fetch origin
-git checkout dev
-git pull --ff-only origin dev
-uenv miniconda3-py39
-conda activate xfed
-python -m pip install -e .
-python -m xfed.ui
-```
-
-From your own computer, open an SSH tunnel (use your university SSH gateway):
-
-```bash
-ssh -J ohassane@ssh1.ux.uis.no -L 8875:127.0.0.1:8765 ohassane@gorina5
-```
-
-Open http://localhost:8875. The UI binds to loopback only; do not expose it
-publicly. For a different Ollama endpoint, pass `--ollama-url URL` on Gorina5.
 The UI lists installed models. Enable **Parallelize the selected model** to choose
 concurrent workers with Auto placement or a different GPU for each worker.
-Parallel runs launch private services as `ollama` using `/local/ollama/bin/ollama`;
-see [runpipeline.md](runpipeline.md) for service settings and model-store discovery.
-It supports stages 1.1-1.4 and 2, independent stage runs, output inspection,
+The dashboard supports stages 1.1-1.4 and 2, independent stage runs, output inspection,
 cancellation between operations, and cached model requests for retry.
 Rerunning a stage invalidates its downstream outputs.
 
@@ -41,6 +22,7 @@ resolved targets. They cover known patterns, not every legal construction.
 The saved `policy.json` uses the readable v2 schema: one `rules` list and one
 `sources` catalogue, including exact quotations and PDF locations. **Export ODRL**
 provides the compatibility representation. Old policy files remain readable.
+See [standards alignment](docs/STANDARDS_ALIGNMENT.md) for the field mappings.
 Optional OSDU metadata, unresolved parameters/parties, prerequisites and remedies
 are preserved. Schema simplification alone does not demonstrate better extraction.
 Actor/asset labels must appear in cited source clauses. Unsupported rule groups are
@@ -56,16 +38,17 @@ recorded. Rules with missing issuers use an ODRL Set. Context overflow fails
 explicitly. Rerun through policy creation after updating to rebuild extraction
 metadata and context.
 
-The **Evaluation** tab offers DCT agreement evaluation for tasks 1.3 and 2.
+The [Evaluation guide](docs/evaluation.md) explains the DCT scores and the non-template benchmarks.
 Contracts 01–05 remain on disk as research sources and are hidden from the UI. **Policy review**
 is a static visual demo with labelled sample content and inert buttons. It has
 no node connections, review actions, downloads or amendment logic.
 
 **DCT authoring (Data Contract Template)** creates a contract PDF from selected data-sharing terms.
-See the [DCT Authoring guide](DCT_GUIDE.md) for every form option and the review workflow.
+See the [DCT Authoring guide](docs/DCT_GUIDE.md) for the form and review workflow
+and the [DCT design notes](docs/DCT_DESIGN.md) for how the template was developed.
 The PDF passes through the same stages 1.1–2. Terms and the frozen reference stay
 outside the extraction input and are used only for post-run comparison. Results
-appear in DCT authoring after selecting the saved contract. They measure
+appear in the Evaluation tab after selecting the saved contract. They measure
 agreement with the supported template, not arbitrary-contract accuracy. Changes
 create a new contract revision; editing its PDF/reference invalidates the score.
 Optional DCT terms cover AES-256 encryption, storage countries, legally required
@@ -88,19 +71,3 @@ This MVP uses lexical retrieval, with no extra service or embedding model.
 Changed scope, definitions, model or extraction code blocks exact reuse. Fresh
 Evaluation runs disable both retrieval and clause reuse; normal runs report reuse
 counts. Approval is a reviewer decision, not evidence of legal correctness.
-
-To use the university model through the existing tunnel while keeping scripts and
-reports local, run locally (no server changes or remote commands):
-
-```powershell
-.venv/Scripts/python.exe -m xfed.ui --ollama-url http://127.0.0.1:11435
-```
-
-Model configuration starts from
-`config/models.example.yaml`. Classification evaluation uses the complete exposed
-Contract 05 (Equinor Volve data licence); Contracts 01–03 are development material.
-See [evaluation/README.md](evaluation/README.md). Run regression tests with:
-
-```bash
-python -m unittest discover -s tests -p "test_*.py"
-```

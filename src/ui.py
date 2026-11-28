@@ -26,7 +26,7 @@ from xfed.policy import to_odrl, readable_rules, validate_policy, verify_sources
 from xfed.benchmark import DEFAULT_VARIANTS, VARIANTS, compare_settings
 from xfed.evaluation import load_reference, reference_summary, run_evaluation
 from xfed import authoring
-from xfed.case_library import CaseLibrary
+from xfed.case_library import CaseLibrary, digest as case_digest
 
 
 STAGES = {
@@ -673,6 +673,31 @@ class Pipeline:
         return self.snapshot()
 
 
+def approve_all_cases(library):
+    """Apply bulk review without changing the extraction profile for saved cases."""
+    with library.lock:
+        groups = {}
+        for case in library.cases.values():
+            groups.setdefault(case_digest(case['evidence']), []).append(case)
+
+        updates = {}
+        needs_review = 0
+        reviewed_at = datetime.now(timezone.utc).isoformat()
+        for cases in groups.values():
+            for case in cases:
+                if case['approved']:
+                    continue
+                if any(other is not case and other['profile'] == case['profile'] for other in cases):
+                    needs_review += 1
+                    continue
+                updates[case['id']] = dict(case, approved=True, reviewed_at=reviewed_at)
+        if updates:
+            updated_cases = {**library.cases, **updates}
+            write_json(library.path, updated_cases)
+            library.cases = updated_cases
+        return dict(newly_approved=len(updates), needs_individual_review=needs_review)
+
+
 def handler(pipeline):
     class Handler(BaseHTTPRequestHandler):
         def send(self, value, status=200, content_type='application/json'):
@@ -783,10 +808,15 @@ def handler(pipeline):
                     self.send(dict(title=content['title'], clauses=content['clauses'], expected_rules=len(content['rules'])))
                 elif self.path == '/api/authoring/create':
                     self.send(pipeline.create_guided(request), 201)
-                elif self.path == '/api/cases/review':
-                    if pipeline.snapshot()['status'] in ('running', 'cancelling'):
-                        raise ValueError('Wait for the current run before changing case approvals.')
-                    self.send(pipeline.case_library.review(request['case_id'], request['approved']))
+                elif self.path in ('/api/cases/review', '/api/cases/approve-all'):
+                    with pipeline.lock:
+                        if pipeline.job['status'] in ('running', 'cancelling'):
+                            raise ValueError('Wait for the current run before changing case approvals.')
+                        if self.path == '/api/cases/approve-all':
+                            result = approve_all_cases(pipeline.case_library)
+                        else:
+                            result = pipeline.case_library.review(request['case_id'], request['approved'])
+                    self.send(result)
                 elif self.path == '/api/cancel':
                     self.send(pipeline.stop())
                 elif self.path == '/api/unload':

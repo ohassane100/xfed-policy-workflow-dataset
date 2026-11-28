@@ -62,7 +62,10 @@
     <section id="active-contracts" class="contract-group hidden"><h2>Active</h2><div id="active-contracts-table" class="surface table-scroll"></div></section>
     <details id="archived-contracts" class="contract-group surface hidden"><summary id="archived-contracts-summary">Archived</summary><div id="archived-contracts-table" class="table-scroll"></div></details>
     <p id="contracts-empty" class="quiet hidden">No matching contracts.</p>
-    <details class="surface workspace-card" id="case-library"><summary>Reusable clause library</summary><p>New requirements are generated. Familiar requirements are checked against approved examples. Established means a reviewer approved this exact interpretation for reuse; repeated use is counted. Review the clause, context and rules below before approving.</p><div id="case-summary"></div><div id="case-list"></div></details></section>
+    <details class="surface workspace-card" id="case-library"><summary>Reusable clause library</summary><p>New requirements are generated. Familiar requirements are checked against approved examples. Established means a reviewer approved this exact interpretation for reuse; repeated use is counted. Review the clause, context and rules below before approving.</p>
+      <div class="section-head"><div id="case-summary"></div><button id="case-approve-all" type="button" disabled>Approve all</button></div>
+      <p id="case-approval-status" role="status"></p><div id="case-list"></div>
+    </details></section>
 
   <section id="authoring-screen" class="screen hidden">
     <div class="pagehead"><div><div class="eyebrow">DCT / Data Contract Template</div><h1>Create a data collaboration agreement</h1></div><div class="field" style="min-width:220px"><label for="author-saved">Saved DCT contracts</label><select id="author-saved"><option value="">Create a new agreement</option><option value="default-example">Default DCT example agreement</option></select></div></div>
@@ -127,13 +130,13 @@
           <div class="field"><label for="author-documentation">Dataset documentation</label><input id="author-documentation" name="documentation" maxlength="120" required></div>
           <div class="field"><label for="author-delivery-days">Delivery deadline in days after signature</label><input id="author-delivery-days" name="delivery_days" type="number" min="1" max="365" required></div>
         </div></details>
-        <div class="authoring-actions"><button id="author-project" type="button">Research collaboration preset</button><button id="author-extended" type="button">30-page evaluation preset</button><button id="author-preview" type="button">Update preview</button><button id="author-create" type="submit" class="primary">Create contract PDF</button></div>
+        <div class="authoring-actions"><button id="author-project" type="button">Research collaboration preset</button><button id="author-extended" type="button">30-page evaluation preset</button><button id="author-preview" type="button">Update preview</button><button id="author-create" type="submit" class="primary">Create contract PDF</button><button id="author-open" type="button" class="hidden">Open pipeline</button></div>
         <p id="author-status" role="status"></p>
       </form>
       <div><section class="surface"><div class="section-head" style="padding:18px 24px;margin:0;border-bottom:1px solid var(--line)"><h2>Contract preview</h2><span id="author-rule-count" class="badge neutral"></span></div><article id="author-document" class="document-preview"></article></section>
       </div>
     </div>
-    <section id="author-created" class="surface guided-results hidden"><div class="section-head"><h2>Saved agreement</h2><span id="author-created-title" class="badge neutral"></span></div><p>The PDF enters stages 1.1 → 2. Your selected terms remain separate and are used only for evaluation.</p><div class="authoring-actions"><button id="author-open" class="primary">Open pipeline</button><button id="author-pdf">View PDF</button><button id="author-refresh">Refresh results</button></div><div id="author-evaluation"></div><div id="author-policy"></div></section>
+    <section id="author-policy" class="surface guided-results hidden"></section>
   </section>
   <section id="pipeline-screen" class="screen hidden">
     <div class="pipeline-contract"><label for="contract">Source contract</label><select id="contract" aria-label="Source contract"></select><span class="badge neutral">Contract processing</span></div>
@@ -378,7 +381,10 @@ function stageName(id){return stages.find(s=>s[0]===id)?.[1]||id;}
 function pill(text,tone='neutral'){return element('span',text,'badge '+tone);}
 let benchmarkReport=null,benchmarkKey='',evaluationReport=null,evaluationKey='',evaluationTargetInitialized=false;
 function updateJob(job){
+ const wasBusy=busy;
  busy=['running','cancelling'].includes(job.status);
+ if(wasBusy&&!busy&&screen==='authoring'&&job.contract===authoredContract)refreshAuthored();
+ updateCaseControls();
  $('job-panel').classList.toggle('hidden',job.status==='idle');
  $('model-runs').replaceChildren(...(job.mode==='unload'?[]:job.workers||[]).map((w,index)=>{
   let activity='Idle';
@@ -448,7 +454,7 @@ function renderDctEvaluation(data){
  }
  function table(panel,headings,rows){const grid=element('table',undefined,'data-table'),head=element('tr');headings.forEach(h=>head.append(element('th',h)));grid.append(head);for(const values of rows){const tr=element('tr');values.forEach(v=>tr.append(element('td',String(v))));grid.append(tr);}const scroll=element('div',undefined,'table-scroll');scroll.append(grid);panel.append(scroll);}
  const tools=element('section',undefined,'surface workspace-card'),actions=element('div',undefined,'review-actions');
- for(const [label,action] of [['Contract and policies',()=>{showScreen('authoring');$('author-saved').value=data.contract;$('author-saved').dispatchEvent(new Event('change'));}],['Download reference',()=>downloadEvaluationValue(data.reference,data.contract+'_reference.json')],['Download results',()=>downloadEvaluationValue(data,data.contract+'_evaluation.json')]]){const button=element('button',label);button.onclick=action;actions.append(button);}tools.append(actions);target.append(tools);
+ for(const [label,action] of [['Download reference',()=>downloadEvaluationValue(data.reference,data.contract+'_reference.json')],['Download results',()=>downloadEvaluationValue(data,data.contract+'_evaluation.json')]]){const button=element('button',label);button.onclick=action;actions.append(button);}tools.append(actions);target.append(tools);
  if(data.job.contract===data.contract)tools.append(element('p',data.job.status+' · '+(data.job.stage?'Stage '+data.job.stage+' · ':'')+data.job.message));
  const scores=element('div',undefined,'dct-scorecards');target.append(scores);
  const cls=data.classification,m=cls?.metrics,policy=data.policy;
@@ -522,7 +528,14 @@ function showScreen(next,refresh=true){
  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('hidden',s.id!==next+'-screen'));
  document.querySelectorAll('[data-screen]').forEach(b=>{b.classList.toggle('active',b.dataset.screen===next);b.setAttribute('aria-current',b.dataset.screen===next?'page':'false');});
  if(location.hash!=='#'+next)history.replaceState(null,'','#'+next);
- if(refresh){if(next==='pipeline')refreshState();else if(next==='evaluation'){refreshEvaluation();refreshOverview();}else refreshOverview();}
+ if(refresh){
+  if(next==='pipeline')refreshState();
+  else{
+   if(next==='evaluation')refreshEvaluation();
+   if(next==='authoring')refreshAuthored();
+   refreshOverview();
+  }
+ }
 }
 function savedResults(){
  return (overview?.contracts||[]).flatMap(c=>stages.filter(([id])=>c.stages[id]?.run).map(([id,name])=>({
@@ -781,7 +794,8 @@ function resetAuthorDraft(){
  authoredContract=null;
  $('authoring-form').reset();
  authorControls();
- $('author-created').classList.add('hidden');
+ $('author-open').classList.add('hidden');
+ renderAuthoredPolicy([]);
  $('author-status').textContent='';
  $('author-rule-count').textContent='';
  $('author-document').replaceChildren(element('p','Enter the agreement details and select policy terms to preview the contract.'));
@@ -797,7 +811,10 @@ async function previewAuthoring(terms=authorTerms()){
  }catch(error){if(version===authorViewVersion)showError(error);throw error;}
 }
 function renderAuthoredPolicy(rows){
- const target=$('author-policy');target.replaceChildren();if(!rows.length)return;
+ const target=$('author-policy');
+ target.replaceChildren();
+ target.classList.toggle('hidden',!rows.length);
+ if(!rows.length)return;
  target.append(element('h2','Source clauses and extracted policies'));
  function quote(target,source){target.append(element('blockquote',source.text));for(const page of source.pages||[]){const link=element('a','Open PDF page '+page,'source-link');link.href='/api/pdf?contract='+encodeURIComponent(authoredContract)+'#page='+page;link.target='_blank';link.rel='noopener';target.append(link);}}
  function card(row){
@@ -812,7 +829,15 @@ function renderAuthoredPolicy(rows){
  }
  for(const row of rows)target.append(card(row));
 }
-async function refreshAuthored(){if(!authoredContract)return;try{const value=await api('/api/authoring?contract='+encodeURIComponent(authoredContract)),target=$('author-evaluation'),r=value.evaluation;target.replaceChildren();renderAuthoredPolicy(value.policy_preview||[]);if(!r){target.append(element('p','Run the complete pipeline to compare the extracted policy with your selected terms.'));return;}const metrics=element('div',undefined,'metrics');for(const [label,text] of [['Complete-rule F1',(r.f1*100).toFixed(1)+'%'],['Matched rules',r.matched_rules+'/'+r.expected_rules],['Routed clauses',r.routed_operative_clauses+'/'+r.expected_operative_clauses],['Behavior checks',r.behavior_checks.filter(x=>x.passed).length+'/'+r.behavior_checks.length]]){const box=element('div',undefined,'metric'),body=element('div');body.append(element('strong',text),element('span',label));box.append(body);metrics.append(box);}target.append(metrics,element('p','DCT reference agreement for this generated contract. This is not an accuracy estimate for arbitrary contracts.'));const table=element('table',undefined,'data-table'),head=element('tr');for(const text of ['Clause','Expected','Extracted','Matched'])head.append(element('th',text));table.append(head);for(const row of r.clauses){const tr=element('tr');for(const text of [row.clause_id||'Unnumbered',row.expected,row.extracted,row.matched_rules])tr.append(element('td',String(text)));table.append(tr);}target.append(table);const details=element('details',undefined,'advanced');details.append(element('summary','Comparison details'),element('pre',JSON.stringify(r,null,2),'code-preview'));target.append(details);}catch(error){showError(error);}}
+async function refreshAuthored(){
+ const id=authoredContract;
+ if(!id)return;
+ const version=authorViewVersion;
+ try{
+  const value=await api('/api/authoring?contract='+encodeURIComponent(id));
+  if(version===authorViewVersion&&id===authoredContract)renderAuthoredPolicy(value.policy_preview||[]);
+ }catch(error){if(version===authorViewVersion&&id===authoredContract)showError(error);}
+}
 async function initializeAuthoring(){try{for(const id of Object.keys(contractTitles))$('author-saved').append(new Option(prettyContract(id),id));const {defaults,research_preset,extended_preset}=await api('/api/authoring');authorDefaults=defaults;researchPreset=research_preset;extendedPreset=extended_preset;$('author-saved').value='';resetAuthorDraft();}catch(error){showError(error);}}
 function loadAuthorPreset(terms){
  resetAuthorDraft();
@@ -840,17 +865,14 @@ $('authoring-form').onsubmit=async event=>{
   if(version===authorViewVersion){
    authoredContract=result.contract;
    $('author-saved').value=result.contract;
-   $('author-created-title').textContent=result.title;
-   $('author-created').classList.remove('hidden');
-   $('author-status').textContent='Saved a new contract revision. Open the pipeline to extract its policies.';
-   await refreshAuthored();
+   $('author-open').classList.remove('hidden');
+   $('author-status').textContent='Contract PDF saved.';
+   renderAuthoredPolicy([]);
   }
   await refreshOverview();
  }catch(error){if(version===authorViewVersion)showError(error);}finally{$('author-create').disabled=false;}
 };
 $('author-open').onclick=()=>authoredContract&&openContract(authoredContract,'1.1');
-$('author-pdf').onclick=()=>authoredContract&&window.open('/api/pdf?contract='+encodeURIComponent(authoredContract),'_blank','noopener');
-$('author-refresh').onclick=refreshAuthored;
 $('author-saved').onchange=async()=>{
  clearError();
  const id=$('author-saved').value;
@@ -867,29 +889,55 @@ $('author-saved').onchange=async()=>{
   if(version!==authorViewVersion)return;
   authoredContract=id;
   setAuthorTerms(value.terms);
-  $('author-created-title').textContent=value.title;
-  $('author-created').classList.remove('hidden');
   renderAuthoringPreview(value);
-  await refreshAuthored();
+  renderAuthoredPolicy(value.policy_preview||[]);
  }catch(error){if(version===authorViewVersion)showError(error);}
 };
 
 document.querySelectorAll('[data-screen]').forEach(b=>b.onclick=()=>showScreen(b.dataset.screen));
 $('brand').onclick=()=>showScreen('dashboard');
 $('open-workspace').onclick=()=>showScreen('pipeline');
+let unapprovedCases=0,reviewingCases=false;
+function updateCaseControls(){
+ const disabled=busy||reviewingCases;
+ $('case-approve-all').disabled=disabled||!unapprovedCases;
+ $('case-list').querySelectorAll('[data-case-review]').forEach(button=>{button.disabled=disabled;});
+}
+async function submitCaseReview(caseId,approved){
+ if(busy||reviewingCases)return;
+ reviewingCases=true;
+ $('case-approval-status').textContent='';
+ updateCaseControls();
+ try{
+  if(caseId){
+   await api('/api/cases/review',{case_id:caseId,approved});
+  }else{
+   const result=await api('/api/cases/approve-all',{});
+   const needsReview=result.needs_individual_review;
+   $('case-approval-status').textContent=result.newly_approved+' approved for reuse.'+
+    (needsReview?' Competing interpretations to review individually: '+needsReview+'.':'');
+  }
+  await refreshCases();
+ }catch(error){showError(error);}
+ finally{reviewingCases=false;updateCaseControls();}
+}
 async function refreshCases(){
  try{const data=await api('/api/cases'),list=$('case-list');list.replaceChildren();$('case-summary').textContent=data.cases.length+' saved interpretations · '+data.cases.filter(c=>c.approved).length+' approved for exact reuse';
+ unapprovedCases=data.cases.filter(c=>!c.approved).length;
  for(const c of [...data.cases].reverse()){
   const details=element('details',undefined,'advanced');details.append(element('summary',(c.item.clause_id||c.item.chunk_id)+' · '+c.contract+' · '+(c.approved?'Established / approved':'Familiar / needs review')+' · reused '+c.reuse_count+' times'));
   details.append(element('p',c.item.text),element('pre',JSON.stringify({context:c.item.context,rules:c.rules},null,2),'code-preview'));
   const actions=element('div',undefined,'authoring-actions'),pdf=element('button','Open source PDF'),approve=element('button',c.approved?'Revoke reuse approval':'Approve this interpretation for exact reuse');
   pdf.onclick=()=>window.open('/api/pdf?contract='+encodeURIComponent(c.contract),'_blank');
-  approve.disabled=busy;approve.onclick=async()=>{try{await api('/api/cases/review',{case_id:c.id,approved:!c.approved});await refreshCases();}catch(error){showError(error);}};
+  approve.dataset.caseReview='';
+  approve.onclick=()=>submitCaseReview(c.id,!c.approved);
   actions.append(pdf,approve);details.append(actions);list.append(details);
  }
  if(!data.cases.length)list.append(element('p','Run policy generation to collect candidate interpretations. Approval is a human decision; model approval alone never enables exact reuse.'));
+ updateCaseControls();
  }catch(error){showError(error);}
 }
+$('case-approve-all').onclick=()=>submitCaseReview();
 $('case-library').ontoggle=()=>{if($('case-library').open)refreshCases();};
 $('all-contracts').onclick=()=>showScreen('contracts');
 $('contract-search').oninput=()=>{
