@@ -3,6 +3,8 @@
 Follow the [Gorina5 setup guide](docs/runpipeline.md) to run XFed on the server
 and open it in your local browser.
 
+[Here](https://drive.google.com/file/d/10LlHQO3RLFFk9F6UlOmtxFXOxIp8pHSb/view?usp=sharing) is a video demo showcase of the pipeline and project features that I worked on for the duration of this project.
+
 The UI lists installed models. Enable **Parallelize the selected model** to choose
 concurrent workers with Auto placement or a different GPU for each worker.
 The dashboard supports stages 1.1-1.4 and 2, independent stage runs, output inspection,
